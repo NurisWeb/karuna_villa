@@ -1,0 +1,132 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  buttonUrl?: string;
+}
+
+const {
+  title = "Bereit für professionelle Unterstützung?",
+  subtitle = "Kontaktieren Sie uns noch heute für ein unverbindliches Angebot und erleben Sie erstklassige Dienstleistungen.",
+  buttonText = "Kostenfreies Angebot anfordern",
+  buttonUrl = "/kontakt",
+} = Astro.props;
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div
+      class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl relative overflow-hidden"
+    >
+      <!-- Dekorative Elemente -->
+      <div
+        class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-blue-500 rounded-full opacity-20"
+      >
+      </div>
+      <div
+        class="absolute bottom-0 left-0 -mb-8 -ml-8 w-24 h-24 bg-blue-500 rounded-full opacity-20"
+      >
+      </div>
+
+      <div class="relative z-10 lg:flex lg:items-center lg:justify-between">
+        <div class="lg:max-w-xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            {title}
+          </h2>
+          <p class="mt-4 text-lg text-blue-100">
+            {subtitle}
+          </p>
+
+          <!-- Vertrauenswürdigkeit -->
+          <div class="mt-8 flex items-center space-x-8">
+            <div class="flex items-center">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 bg-opacity-20"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span class="ml-3 text-white text-sm">100% Zufriedenheit</span>
+            </div>
+            <div class="flex items-center">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 bg-opacity-20"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </span>
+              <span class="ml-3 text-white text-sm">Schnelle Reaktionszeit</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 lg:mt-0 lg:ml-8 flex flex-col space-y-4">
+          <a
+            href={buttonUrl}
+            class="inline-flex items-center justify-center px-8 py-4 border border-transparent rounded-md shadow-xl text-base font-medium text-blue-700 bg-white hover:bg-blue-50 transition-colors transform hover:-translate-y-1"
+          >
+            {buttonText}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 ml-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </a>
+
+          <div
+            class="flex items-center text-blue-100 text-sm mt-4 justify-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 mr-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              ></path>
+            </svg>
+            <span>Datenschutz garantiert</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

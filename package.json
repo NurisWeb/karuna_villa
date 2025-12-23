@@ -1,0 +1,26 @@
+{
+  "name": "freewebsite",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev --port 4322 --host localhost",
+    "build": "astro build",
+    "preview": "astro preview --port 4322 --host localhost",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.4",
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.0",
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^5.6.1",
+    "astro-capo": "^0.0.1",
+    "astro-robots-txt": "^1.0.0",
+    "astro-seo": "^0.8.4",
+    "astro-seo-schema": "^5.0.0",
+    "flowbite": "^3.1.2",
+    "postcss": "^8.5.3",
+    "schema-dts": "^1.1.5",
+    "tailwindcss": "^3.3.3"
+  }
+}

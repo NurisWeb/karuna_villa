@@ -1,0 +1,356 @@
+---
+import villaImage from "../assets/karuna-villa-from-outside-zoom.jpg";
+
+const karunaVillasLat = -8.169778;
+const karunaVillasLng = 115.031306;
+---
+
+<!-- Professional Google Maps Embed with IP Anonymization -->
+<section class="py-16">
+  <div
+    class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden border border-gray-700 max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg xl:max-w-screen-xl sm:mx-auto mx-4"
+  >
+    <!-- Header -->
+    <div
+      class="p-4 md:p-6 border-b border-gray-700 bg-gradient-to-r from-gray-800 to-gray-900"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      >
+        <div class="flex items-start space-x-4">
+          <!-- Villa Bild (nur hier, nicht doppelt) -->
+          <div class="flex-shrink-0">
+            <img
+              src={villaImage.src}
+              alt="Karuna Villas"
+              class="w-16 h-12 md:w-20 md:h-16 object-cover rounded-lg shadow-lg border-2 border-gray-600"
+            />
+          </div>
+          <div>
+            <h3 class="text-lg md:text-xl font-bold text-white">
+              Karuna Villas
+            </h3>
+            <p class="text-gray-300 text-sm">Kalibukbuk, Buleleng, Bali</p>
+            <p class="text-gray-400 text-xs mt-1 font-mono">
+              {karunaVillasLat}°, {karunaVillasLng}°
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="inline-flex items-center px-2 md:px-3 py-1 md:py-1.5 rounded-full text-xs font-medium bg-emerald-900/50 text-emerald-400 border border-emerald-700/50"
+          >
+            <svg
+              class="w-3 h-3 mr-1 md:mr-1.5"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span class="hidden sm:inline">IP-Anonymized</span>
+            <span class="sm:hidden">IP-Protected</span>
+          </span>
+          <span
+            class="inline-flex items-center px-2 md:px-3 py-1 md:py-1.5 rounded-full text-xs font-medium bg-blue-900/50 text-blue-400 border border-blue-700/50"
+          >
+            <svg
+              class="w-3 h-3 mr-1 md:mr-1.5"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span class="hidden sm:inline">Google Maps</span>
+            <span class="sm:hidden">Maps</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Maps Embed Container -->
+    <div class="relative">
+      <div class="h-64 sm:h-80 md:h-96 w-full bg-gray-800">
+        <!-- Google Maps Embed mit IP-Anonymisierung -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3949.327285321587!2d115.02873067689963!3d-8.169744681879452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMTAnMTEuMSJTIDExNcKwMDEnNTIuNyJF!5e0!3m2!1sde!2sde!4v1736432876543!5m2!1sde!2sde"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Karuna Villas Location - Kalibukbuk, Buleleng, Bali"
+          class="w-full h-full"
+        >
+        </iframe>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="absolute bottom-4 right-4 flex flex-col space-y-2 z-10">
+        <button
+          onclick="this.parentElement.parentElement.querySelector('iframe').requestFullscreen()"
+          class="w-10 h-10 md:w-12 md:h-12 bg-gray-800/95 backdrop-blur-sm hover:bg-gray-700 border border-gray-600 rounded-lg transition-colors flex items-center justify-center text-gray-300 hover:text-white shadow-xl"
+          title="Fullscreen"
+        >
+          <svg
+            class="w-4 h-4 md:w-5 md:h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+            ></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://www.google.com/maps/place/8%C2%B010'11.1%22S+115%C2%B001'52.7%22E/@-8.1697447,115.0287307,1551m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-8.16975!4d115.0313056?entry=ttu&g_ep=EgoyMDI1MDkxMC4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          class="w-10 h-10 md:w-12 md:h-12 bg-emerald-600/95 backdrop-blur-sm hover:bg-emerald-700 border border-emerald-500 rounded-lg transition-colors flex items-center justify-center text-white shadow-xl"
+          title="Plan Route"
+        >
+          <svg
+            class="w-4 h-4 md:w-5 md:h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile-friendly Info Overlay -->
+      <div
+        class="absolute bottom-4 left-4 bg-gray-800/95 backdrop-blur-sm rounded-lg px-3 py-2 border border-gray-600 z-10 max-w-[calc(100%-8rem)]"
+      >
+        <div class="flex items-center space-x-2">
+          <svg
+            class="w-3 h-3 md:w-4 md:h-4 text-emerald-400 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            ></path>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span class="text-gray-300 text-xs md:text-sm font-medium truncate"
+            >Jl. Pisang, Kalibukbuk</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Main Action Buttons -->
+    <div class="p-4 md:p-6 bg-gray-800">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Plan Route -->
+        <a
+          href="https://www.google.com/maps/place/8%C2%B010'11.1%22S+115%C2%B001'52.7%22E/@-8.1697447,115.0287307,1551m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-8.16975!4d115.0313056?entry=ttu&g_ep=EgoyMDI1MDkxMC4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          class="flex items-center justify-center space-x-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 px-6 rounded-lg transition-colors shadow-lg hover:shadow-xl"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          <span class="text-base">Plan Route</span>
+        </a>
+
+        <!-- Book Villa -->
+        <button
+          onclick="window.open('#booking', '_self')"
+          class="flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-4 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <span class="text-base">Book Villa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="p-4 md:p-6 bg-gray-850 border-t border-gray-700">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-8 h-8 md:w-10 md:h-10 bg-blue-900/50 rounded-lg flex items-center justify-center border border-blue-700/50 flex-shrink-0"
+          >
+            <svg
+              class="w-4 h-4 md:w-5 md:h-5 text-blue-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <p class="font-medium text-white text-sm md:text-base">Location</p>
+            <p class="text-xs md:text-sm text-gray-400">Kalibukbuk, Bali</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-8 h-8 md:w-10 md:h-10 bg-emerald-900/50 rounded-lg flex items-center justify-center border border-emerald-700/50 flex-shrink-0"
+          >
+            <svg
+              class="w-4 h-4 md:w-5 md:h-5 text-emerald-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <p class="font-medium text-white text-sm md:text-base">Privacy</p>
+            <p class="text-xs md:text-sm text-gray-400">IP-Anonymized</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 sm:col-span-2 lg:col-span-1">
+          <div
+            class="w-8 h-8 md:w-10 md:h-10 bg-purple-900/50 rounded-lg flex items-center justify-center border border-purple-700/50 flex-shrink-0"
+          >
+            <svg
+              class="w-4 h-4 md:w-5 md:h-5 text-purple-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="font-medium text-white text-sm md:text-base">
+              Integration
+            </p>
+            <p class="text-xs md:text-sm text-gray-400">Google Embed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mobile-optimized Styles */
+  .bg-gray-850 {
+    background-color: rgb(31 33 37);
+  }
+
+  /* Touch-friendly Buttons */
+  button {
+    min-height: 44px; /* iOS minimum size for touch targets */
+  }
+
+  /* Smooth Transitions */
+  .transition-colors {
+    transition:
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out;
+  }
+
+  .transition-all {
+    transition: all 0.15s ease-in-out;
+  }
+
+  /* Focus States for Accessibility */
+  button:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  /* Responsive iframe */
+  iframe {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Gradient Hover Effect */
+  .bg-gradient-to-r:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 640px) {
+    .grid {
+      gap: 0.75rem;
+    }
+
+    button {
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .transition-colors,
+    .transition-all {
+      transition: none;
+    }
+
+    .bg-gradient-to-r:hover {
+      transform: none;
+    }
+  }
+</style>

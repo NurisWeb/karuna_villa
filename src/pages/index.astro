@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import References from "../components/References.astro";
+import Products from "../components/Products.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import CaseStudy from "../components/CaseStudy.astro";
+import CityInfo from "../components/CityInfo.astro";
+import { SEO } from "astro-seo";
+import { Schema } from "astro-seo-schema";
+import { Head } from "astro-capo";
+
+// Bilder importieren für CaseStudy
+import logo from "../assets/logo.png";
+import screenCleaning from "../assets/screen-cleaning.png";
+import Booking from "../components/Booking.astro";
+import Gallery from "../components/Gallery.astro";
+import BannerVilla from "../components/Banner-Villa.astro";
+import Map from "../components/Map.astro";
+import FAQ from "../components/FAQ.astro";
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="You place in little paradise | Karuna Villas"
+      description="Karuna Villas is your spa place, for a little bit of heaven on earth. "
+      openGraph={{
+        basic: {
+          title: "You place in little paradise | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description:
+            "Karuna Villas is your spa place, for a little bit of heaven on earth. ",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      twitter={{
+        creator: "@karunavillas",
+        card: "summary_large_image",
+      }}
+      extend={{
+        // extending the default link tags
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          { rel: "canonical", href: "https://www.karunavillas.com" },
+        ],
+        // extending the default meta tags
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            name: "keywords",
+            content:
+              "Karuna Villas, Karuna Villas is your spa place, for a little bit of heaven on earth. ",
+          },
+          { property: "og:url", content: "https://www.karunavillas.com" },
+          { property: "og:global", content: "en_US" },
+        ],
+      }}
+    />
+
+    <Schema
+      item={{
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        name: "Karuna Villas",
+        image: "/logo.png",
+        description:
+          "Karuna Villas is your spa place, for a little bit of heaven on earth. ",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Jl. Pisang Desa Kalibukbuk Buleleng",
+          addressLocality: "Lovina",
+          postalCode: "",
+          addressCountry: "ID",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 8.10111,
+          longitude: 115.01527,
+        },
+        url: "https://www.karunavillas.com",
+        telephone: "+17663196596",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "08:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Saturday",
+            opens: "09:00",
+            closes: "08:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Sunday",
+            opens: "09:00",
+            closes: "08:00",
+          },
+        ],
+        priceRange: "€€€",
+        servesCuisine: "Hotel",
+        sameAs: [
+          "https://www.facebook.com/karunavillas",
+          "https://www.instagram.com/karunavillas",
+          "https://twitter.com/karunavillas",
+        ],
+      }}
+    />
+  </Head>
+  <main>
+    <Hero />
+    <Booking />
+    <About />
+    <Gallery />
+    <BannerVilla />
+    <CityInfo />
+    <Map />
+    <FAQ />
+
+    <!-- <References /> -->
+    <Testimonials />
+
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

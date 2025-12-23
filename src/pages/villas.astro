@@ -1,0 +1,885 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SEO } from "astro-seo";
+import { Schema } from "astro-seo-schema";
+import { Head } from "astro-capo";
+import { Image } from "astro:assets";
+
+// Villa Bilder importieren
+import villa12 from "../assets/villa/12.jpg";
+import villa13 from "../assets/villa/13.jpg";
+import villa14 from "../assets/villa/14.jpg";
+import villa15 from "../assets/villa/15.jpg";
+import villa16 from "../assets/villa/16.jpg";
+import villa17 from "../assets/villa/17.jpg";
+import villa18 from "../assets/villa/18.jpg";
+import villa19 from "../assets/villa/19.jpg";
+import villa20 from "../assets/villa/20.jpg";
+import villa21 from "../assets/villa/21.jpg";
+import villa22 from "../assets/villa/22.jpg";
+import villa23 from "../assets/villa/23.jpg";
+import villa24 from "../assets/villa/24.jpg";
+import villa25 from "../assets/villa/25.jpg";
+import villa26 from "../assets/villa/26.jpg";
+import villa27 from "../assets/villa/27.jpg";
+import villa28 from "../assets/villa/28.jpg";
+import villa29 from "../assets/villa/29.jpg";
+import villa30 from "../assets/villa/30.jpg";
+import villa31 from "../assets/villa/31.jpg";
+import villa32 from "../assets/villa/32.jpg";
+import villa33 from "../assets/villa/33.jpg";
+import villa34 from "../assets/villa/34.jpg";
+import villa35 from "../assets/villa/35.jpg";
+import villa36 from "../assets/villa/36.jpg";
+import villa37 from "../assets/villa/37.jpg";
+import villa38 from "../assets/villa/38.jpg";
+import villa39 from "../assets/villa/39.jpg";
+import villa40 from "../assets/villa/40.jpg";
+import villa41 from "../assets/villa/41.jpg";
+import villa42 from "../assets/villa/42.jpg";
+
+// Array with all villa images
+const villaImages = [
+  { image: villa12, title: "Villa exterior view" },
+  { image: villa13, title: "View from street" },
+  { image: villa14, title: "Open soors" },
+  { image: villa15, title: "Open doors from side first villa" },
+  { image: villa16, title: "Open doors from side second villa" },
+  { image: villa17, title: "View with open doors" },
+  { image: villa18, title: "Terrace" },
+  { image: villa19, title: "Garden" },
+  { image: villa20, title: "Dining Area" },
+  { image: villa21, title: "Lounge Area" },
+  { image: villa22, title: "Second Bedroom" },
+  { image: villa23, title: "Entrance Hall" },
+  { image: villa24, title: "Pool Terrace" },
+  { image: villa25, title: "Outdoor Shower" },
+  { image: villa26, title: "Meditation Corner" },
+  { image: villa27, title: "Night View" },
+  { image: villa28, title: "Breakfast Terrace" },
+  { image: villa29, title: "Work Area" },
+  { image: villa30, title: "Library" },
+  { image: villa31, title: "Yoga Pavilion" },
+  { image: villa32, title: "Kitchen Details" },
+  { image: villa33, title: "Bathroom Details" },
+  { image: villa34, title: "Garden Path" },
+  { image: villa35, title: "Sun Deck" },
+  { image: villa36, title: "Water Features" },
+  { image: villa37, title: "Outdoor Kitchen" },
+  { image: villa38, title: "Veranda" },
+  { image: villa39, title: "Palm Avenue" },
+  { image: villa40, title: "Sunset Lounge" },
+  { image: villa41, title: "Infinity Pool" },
+  { image: villa42, title: "Villa at Night" },
+];
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="Villa Gallery | Karuna Villas"
+      description="Discover our beautiful villas in Lovina, Bali. Luxurious accommodations with pool, garden and traditional Balinese flair."
+      openGraph={{
+        basic: {
+          title: "Villa Gallery | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description:
+            "Discover our beautiful villas in Lovina, Bali. Luxurious accommodations with pool, garden and traditional Balinese flair.",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      twitter={{
+        creator: "@karunavillas",
+        card: "summary_large_image",
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          { rel: "canonical", href: "https://www.karunavillas.com/villas" },
+        ],
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            name: "keywords",
+            content:
+              "Karuna Villas, Villa Lovina, Bali Accommodation, Pool Villa, Tropical Villa, Luxury Holiday Home",
+          },
+          {
+            property: "og:url",
+            content: "https://www.karunavillas.com/villas",
+          },
+          { property: "og:locale", content: "en_US" },
+        ],
+      }}
+    />
+
+    <Schema
+      item={{
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        name: "Karuna Villas Gallery",
+        description: "Image gallery of our luxurious villas in Lovina, Bali",
+        url: "https://www.karunavillas.com/villas",
+        mainEntity: {
+          "@type": "Hotel",
+          name: "Karuna Villas",
+          image: "/logo.png",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Jl. Pisang Desa Kalibukbuk Buleleng",
+            addressLocality: "Lovina",
+            addressCountry: "ID",
+          },
+        },
+      }}
+    />
+  </Head>
+
+  <main class="min-h-screen bg-gray-50">
+    <!-- Header Spacer -->
+
+    <!-- Hero Section -->
+    <div
+      class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white py-16 pt-64"
+    >
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">Villa Gallery</h1>
+        <p class="text-xl text-emerald-100 max-w-2xl mx-auto">
+          Discover the beauty of our luxurious villas in Lovina, Bali. Every
+          detail has been carefully designed to provide you with an
+          unforgettable experience.
+        </p>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {
+          villaImages.map((villa, index) => (
+            <div
+              class="group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer"
+              data-image-index={index}
+              onclick="openLightbox(this)"
+            >
+              <Image
+                src={villa.image}
+                alt={villa.title}
+                class="h-auto max-w-full rounded-lg object-cover group-hover:scale-105 transition-transform duration-300"
+                widths={[400, 600, 800]}
+                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div class="p-4 text-white">
+                  <h3 class="font-semibold text-lg">{villa.title}</h3>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 bg-black bg-opacity-95 z-[9999] hidden items-center justify-center"
+      style="width: 100vw; height: 100vh; height: 100dvh;"
+      onclick="closeLightbox(event)"
+    >
+      <!-- Close Button -->
+      <button
+        id="closeBtn"
+        class="fixed top-2 right-2 sm:top-4 sm:right-4 z-[10001] w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white bg-opacity-90 hover:bg-opacity-100 active:bg-opacity-100 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg backdrop-blur-sm touch-manipulation select-none"
+        onclick="closeLightbox()"
+        ontouchstart="handleTouchStart(event, 'close')"
+        ontouchend="handleTouchEnd(event, 'close')"
+      >
+        <svg
+          class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Previous Arrow -->
+      <button
+        id="prevBtn"
+        class="fixed left-2 sm:left-4 top-1/2 transform -translate-y-1/2 z-[10001] w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white bg-opacity-90 hover:bg-opacity-100 active:bg-opacity-100 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg backdrop-blur-sm touch-manipulation select-none"
+        onclick="previousImage()"
+        ontouchstart="handleTouchStart(event, 'prev')"
+        ontouchend="handleTouchEnd(event, 'prev')"
+      >
+        <svg
+          class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Next Arrow -->
+      <button
+        id="nextBtn"
+        class="fixed right-2 sm:right-4 top-1/2 transform -translate-y-1/2 z-[10001] w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white bg-opacity-90 hover:bg-opacity-100 active:bg-opacity-100 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg backdrop-blur-sm touch-manipulation select-none"
+        onclick="nextImage()"
+        ontouchstart="handleTouchStart(event, 'next')"
+        ontouchend="handleTouchEnd(event, 'next')"
+      >
+        <svg
+          class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <!-- Image Container -->
+      <div
+        class="w-full h-full flex items-center justify-center relative p-2 sm:p-4"
+      >
+        <div
+          class="w-full h-full max-w-none max-h-none relative flex items-center justify-center"
+        >
+          <img
+            id="lightboxImage"
+            src=""
+            alt=""
+            class="max-w-[calc(100vw-1rem)] max-h-[calc(100vh-1rem)] sm:max-w-[calc(100vw-6rem)] sm:max-h-[calc(100vh-6rem)] object-contain rounded-lg shadow-2xl"
+            style="width: auto; height: auto; display: block;"
+          />
+          <div
+            id="lightboxTitle"
+            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/80 to-transparent text-white p-2 sm:p-4"
+          >
+            <h3 class="text-sm sm:text-lg md:text-xl font-semibold text-center">
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-16">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          Ready for Your Paradise?
+        </h2>
+        <p class="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
+          Book your unforgettable stay in our dreamlike villas now and
+          experience Bali at its most beautiful.
+        </p>
+        <a
+          href="/#booking"
+          class="inline-flex items-center px-8 py-4 bg-white text-emerald-600 font-semibold rounded-lg hover:bg-gray-100 transition-all duration-200 transform hover:scale-105 shadow-lg"
+        >
+          Book Now
+          <svg
+            class="w-5 h-5 ml-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Gallery State Management für Astro MPA
+  class VillaGallery {
+    villaImageTitles: string[];
+    currentImageIndex: number;
+    galleryImages: Array<{src: string, title: string, element: HTMLElement}>;
+    isInitialized: boolean;
+    touchStartX: number;
+    touchEndX: number;
+    touchStartY: number;
+    touchEndY: number;
+
+    constructor() {
+      this.villaImageTitles = [
+        "Villa Exterior View",
+        "View from street",
+        "Open doors",
+        "Open doors from side first villa",
+        "Open doors from side second villa",
+        "View with open doors",
+        "First villa view from garden",
+        "Pool and chill lounge",
+        "Shower area on pool",
+        "View in front of first villa",
+        "Livingroom with view on door",
+        "Livingrrom view from side",
+        "Livingroom view from couch",
+        "WC and shower",
+        "Showerroom",
+        "Showerroom second view",
+        "Bedroom if you enter it",
+        "Sideview of the Bedroom",
+        "Frontview from bed",
+        "Clean and relaxed Bedroom",
+        "Garden view from villa	",
+        "Pool, villa and garden",
+        "Pool and chill lounge on day",
+        "Pool and chill lounge on night",
+        "Villa at night",
+        "View at night with lights",
+        "Bright in night",
+        "KAruna Villas at night",
+        "Enter second villa at night",
+        "First villa entry",
+        "First view",
+      ];
+
+      this.currentImageIndex = 0;
+      this.galleryImages = [];
+      this.isInitialized = false;
+      this.touchStartX = 0;
+      this.touchEndX = 0;
+      this.touchStartY = 0;
+      this.touchEndY = 0;
+
+      // Initialisierung
+      this.init();
+    }
+
+    init() {
+      console.log("Villa Gallery wird initialisiert...");
+      
+      // Warte auf DOM Ready oder initialisiere sofort falls bereits geladen
+      if (document.readyState === 'loading') {
+        document.addEventListener("DOMContentLoaded", () => this.setupGallery());
+      } else {
+        this.setupGallery();
+      }
+
+      // Keyboard Events global binden
+      this.bindKeyboardEvents();
+    }
+
+    setupGallery() {
+      if (this.isInitialized) {
+        console.log("Gallery bereits initialisiert, überspringe...");
+        return;
+      }
+
+      console.log("DOM geladen, sammle Gallery Images...");
+
+      // Gallery Items sammeln und Array füllen
+      const galleryItems = document.querySelectorAll("[data-image-index]");
+      console.log("Gefundene Gallery Items:", galleryItems.length);
+
+      if (galleryItems.length === 0) {
+        console.log("Keine Gallery Items gefunden, Gallery nicht verfügbar auf dieser Seite");
+        return;
+      }
+
+      this.galleryImages = Array.from(galleryItems).map((item, arrayIndex) => {
+        const img = item.querySelector("img") as HTMLImageElement;
+        const index = parseInt((item as HTMLElement).dataset.imageIndex || "0");
+
+        // Wichtig: Verwende currentSrc oder src - currentSrc ist die tatsächlich geladene URL
+        const imageSrc = img ? img.currentSrc || img.src : "";
+
+        console.log(
+          `Bild ${arrayIndex}: Index=${index}, Src=${imageSrc}, Title=${this.villaImageTitles[index]}`
+        );
+
+        return {
+          src: imageSrc,
+          title: this.villaImageTitles[index] || "Villa Image",
+          element: item as HTMLElement,
+        };
+      });
+
+      console.log("Gallery Images Array erstellt:", this.galleryImages);
+
+      // Lightbox Touch-Events hinzufügen
+      this.setupLightboxEvents();
+
+      // Stelle sicher, dass die Bilder beim Laden alle ihre src URLs haben
+      setTimeout(() => {
+        this.refreshImageUrls();
+      }, 1000);
+
+      this.isInitialized = true;
+      console.log("Gallery erfolgreich initialisiert");
+    }
+
+    setupLightboxEvents() {
+      const lightbox = document.getElementById("lightbox");
+      if (lightbox) {
+        // Entferne alte Event Listener falls vorhanden
+        lightbox.removeEventListener("touchstart", this.handleSwipeStart.bind(this));
+        lightbox.removeEventListener("touchend", this.handleSwipeEnd.bind(this));
+
+        // Neue Event Listener hinzufügen
+        lightbox.addEventListener("touchstart", this.handleSwipeStart.bind(this), {
+          passive: false,
+        });
+        lightbox.addEventListener("touchend", this.handleSwipeEnd.bind(this), { 
+          passive: false 
+        });
+
+        // Verhindere Zoom beim Doppeltipp
+        lightbox.addEventListener(
+          "touchmove",
+          function (e) {
+            if (e.touches.length > 1) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+      }
+    }
+
+    refreshImageUrls() {
+      console.log("Nachladen der Bild-URLs...");
+      this.galleryImages.forEach((item, index) => {
+        if (!item.src && item.element) {
+          const imgElement = item.element.querySelector("img") as HTMLImageElement;
+          if (imgElement) {
+            const newSrc = imgElement.currentSrc || imgElement.src;
+            if (newSrc) {
+              this.galleryImages[index].src = newSrc;
+              console.log(`Bild ${index} URL aktualisiert:`, newSrc);
+            }
+          }
+        }
+      });
+    }
+
+    bindKeyboardEvents() {
+      // Entferne alte Event Listener
+      document.removeEventListener("keydown", this.handleKeyDown.bind(this));
+      // Neuen Event Listener hinzufügen
+      document.addEventListener("keydown", this.handleKeyDown.bind(this));
+    }
+
+    handleKeyDown(e: KeyboardEvent) {
+      const lightbox = document.getElementById("lightbox");
+      if (!lightbox || lightbox.classList.contains("hidden")) return;
+
+      if (e.key === "Escape") {
+        this.closeLightbox(null);
+      } else if (e.key === "ArrowLeft") {
+        this.previousImage();
+      } else if (e.key === "ArrowRight") {
+        this.nextImage();
+      }
+    }
+
+    // Lightbox öffnen
+    openLightbox(element: any) {
+      console.log("openLightbox aufgerufen für Element:", element);
+
+      const imageIndex = parseInt(element.dataset.imageIndex);
+      console.log("Image Index:", imageIndex);
+
+      if (
+        isNaN(imageIndex) ||
+        imageIndex < 0 ||
+        imageIndex >= this.galleryImages.length
+      ) {
+        console.error("Ungültiger Image Index:", imageIndex);
+        return;
+      }
+
+      this.currentImageIndex = imageIndex;
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightboxImage") as HTMLImageElement;
+      const lightboxTitle = document
+        .getElementById("lightboxTitle")
+        ?.querySelector("h3");
+
+      if (!lightbox || !lightboxImage || !lightboxTitle) {
+        console.error("Lightbox Elemente nicht gefunden");
+        return;
+      }
+
+      // Aktuelles Bild aus dem galleryImages Array verwenden
+      const currentImage = this.galleryImages[this.currentImageIndex];
+      if (!currentImage) {
+        console.error("Kein Bild für Index gefunden:", this.currentImageIndex);
+        return;
+      }
+
+      console.log("Lade Bild:", currentImage.src);
+
+      // Fallback: Wenn src leer ist, versuche das Bild direkt aus dem DOM-Element zu holen
+      let imageSrc = currentImage.src;
+      if (!imageSrc) {
+        const imgElement = element.querySelector("img") as HTMLImageElement;
+        imageSrc = imgElement ? imgElement.currentSrc || imgElement.src : "";
+        console.log("Fallback Bild URL:", imageSrc);
+      }
+
+      if (!imageSrc) {
+        console.error("Keine Bild-URL gefunden");
+        return;
+      }
+
+      // Bild setzen
+      lightboxImage.src = imageSrc;
+      lightboxImage.alt = currentImage.title;
+      lightboxTitle.textContent = currentImage.title;
+
+      // Loading Handler
+      lightboxImage.onload = function () {
+        console.log("Bild erfolgreich geladen:", imageSrc);
+        lightboxImage.style.opacity = "1";
+      };
+
+      lightboxImage.onerror = function () {
+        console.error("Fehler beim Laden des Bildes:", imageSrc);
+        lightboxImage.style.opacity = "1";
+      };
+
+      // Navigation Buttons aktualisieren
+      this.updateNavigationButtons();
+
+      // Lightbox anzeigen
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      // Fokus auf Lightbox setzen
+      lightbox.focus();
+    }
+
+    // Lightbox schließen
+    closeLightbox(event?: any) {
+      // Nur schließen wenn auf den Hintergrund geklickt wurde oder direkt aufgerufen
+      if (
+        !event ||
+        event.target.id === "lightbox" ||
+        event.target.id === "closeBtn" ||
+        event.target.closest("#closeBtn")
+      ) {
+        const lightbox = document.getElementById("lightbox");
+        if (!lightbox) return;
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        document.body.style.overflow = "auto"; // Scrollen wieder erlauben
+      }
+    }
+
+    // Vorheriges Bild (mit zirkulärer Navigation)
+    previousImage() {
+      console.log("Vorheriges Bild - aktueller Index:", this.currentImageIndex);
+
+      if (this.galleryImages.length === 0) {
+        console.error("Keine Bilder im Gallery Array");
+        return;
+      }
+
+      // Zirkuläre Navigation: Wenn am Anfang, gehe zum letzten Bild
+      if (this.currentImageIndex > 0) {
+        this.currentImageIndex--;
+      } else {
+        this.currentImageIndex = this.galleryImages.length - 1;
+      }
+
+      console.log("Neuer Index:", this.currentImageIndex);
+      this.updateLightboxImage();
+      this.updateNavigationButtons();
+    }
+
+    // Nächstes Bild (mit zirkulärer Navigation)
+    nextImage() {
+      console.log("Nächstes Bild - aktueller Index:", this.currentImageIndex);
+
+      if (this.galleryImages.length === 0) {
+        console.error("Keine Bilder im Gallery Array");
+        return;
+      }
+
+      // Zirkuläre Navigation: Wenn am Ende, gehe zum ersten Bild
+      if (this.currentImageIndex < this.galleryImages.length - 1) {
+        this.currentImageIndex++;
+      } else {
+        this.currentImageIndex = 0;
+      }
+
+      console.log("Neuer Index:", this.currentImageIndex);
+      this.updateLightboxImage();
+      this.updateNavigationButtons();
+    }
+
+    // Lightbox Bild aktualisieren
+    updateLightboxImage() {
+      const lightboxImage = document.getElementById("lightboxImage") as HTMLImageElement;
+      const lightboxTitle = document
+        .getElementById("lightboxTitle")
+        ?.querySelector("h3");
+
+      if (!lightboxImage || !lightboxTitle || !this.galleryImages[this.currentImageIndex]) {
+        console.error(
+          "Lightbox Elemente nicht gefunden oder Bild Index ungültig"
+        );
+        return;
+      }
+
+      const newImage = this.galleryImages[this.currentImageIndex];
+      console.log(
+        "Aktualisiere Lightbox Bild zu Index:",
+        this.currentImageIndex,
+        "URL:",
+        newImage.src
+      );
+
+      // Loading-Animation zeigen
+      lightboxImage.style.opacity = "0.5";
+
+      // Fallback: Aktuelle Bild-URL aus dem DOM-Element holen, falls src leer ist
+      let imageSrc = newImage.src;
+      if (!imageSrc && newImage.element) {
+        const imgElement = newImage.element.querySelector("img") as HTMLImageElement;
+        imageSrc = imgElement ? imgElement.currentSrc || imgElement.src : "";
+        console.log("Verwende Fallback URL:", imageSrc);
+
+        // Gallery Array aktualisieren für zukünftige Verwendung
+        this.galleryImages[this.currentImageIndex].src = imageSrc;
+      }
+
+      if (!imageSrc) {
+        console.error("Keine Bild-URL verfügbar für Index:", this.currentImageIndex);
+        lightboxImage.style.opacity = "1";
+        return;
+      }
+
+      // Bild setzen
+      lightboxImage.src = imageSrc;
+      lightboxImage.alt = newImage.title;
+      lightboxTitle.textContent = newImage.title;
+
+      // Loading Handler
+      lightboxImage.onload = function () {
+        lightboxImage.style.opacity = "1";
+        console.log("Bild erfolgreich gewechselt zu:", imageSrc);
+      };
+
+      lightboxImage.onerror = function () {
+        lightboxImage.style.opacity = "1";
+        console.error("Fehler beim Laden des Bildes:", imageSrc);
+      };
+    }
+
+    // Navigation Buttons Sichtbarkeit aktualisieren (mit zirkulärer Navigation)
+    updateNavigationButtons() {
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (!prevBtn || !nextBtn) {
+        console.error("Navigation Buttons nicht gefunden");
+        return;
+      }
+
+      // Alle Buttons immer anzeigen und aktivieren (da wir zirkuläre Navigation haben)
+      prevBtn.style.display = "flex";
+      nextBtn.style.display = "flex";
+      prevBtn.style.opacity = "1";
+      nextBtn.style.opacity = "1";
+      prevBtn.style.pointerEvents = "auto";
+      nextBtn.style.pointerEvents = "auto";
+
+      console.log(
+        `Navigation Buttons aktualisiert - Index: ${this.currentImageIndex}/${this.galleryImages.length - 1}`
+      );
+    }
+
+    // Touch Event Handler für mobile Geräte
+    handleTouchStart(event: TouchEvent, action: string) {
+      event.preventDefault(); // Verhindert das Standard-Touch-Verhalten
+      event.stopPropagation();
+      // Visuelles Feedback hinzufügen
+      const target = event.currentTarget as HTMLElement;
+      target.style.transform = "scale(0.95)";
+      target.style.transition = "transform 0.1s ease";
+    }
+
+    handleTouchEnd(event: TouchEvent, action: string) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      // Visuelles Feedback zurücksetzen
+      const target = event.currentTarget as HTMLElement;
+      target.style.transform = "scale(1)";
+
+      // Kleine Verzögerung für besseres visuelles Feedback
+      setTimeout(() => {
+        // Touch-Ende Aktion ausführen
+        switch (action) {
+          case "prev":
+            this.previousImage();
+            break;
+          case "next":
+            this.nextImage();
+            break;
+          case "close":
+            this.closeLightbox(null);
+            break;
+        }
+      }, 100);
+    }
+
+    // Swipe-Gesten für Touch-Geräte
+    handleSwipeStart(event: TouchEvent) {
+      // Nur wenn nicht auf einem Button gestartet wird
+      const target = event.target as HTMLElement;
+      if (target.closest("button")) {
+        return;
+      }
+
+      this.touchStartX = event.changedTouches[0].screenX;
+      this.touchStartY = event.changedTouches[0].screenY;
+    }
+
+    handleSwipeEnd(event: TouchEvent) {
+      // Nur wenn nicht auf einem Button beendet wird
+      const target = event.target as HTMLElement;
+      if (target.closest("button")) {
+        return;
+      }
+
+      this.touchEndX = event.changedTouches[0].screenX;
+      this.touchEndY = event.changedTouches[0].screenY;
+      this.handleSwipe();
+    }
+
+    handleSwipe() {
+      const swipeThreshold = 75; // Mindest-Swipe-Distanz in Pixeln
+      const maxVerticalDistance = 100; // Maximale vertikale Bewegung für horizontalen Swipe
+
+      const horizontalDistance = this.touchEndX - this.touchStartX;
+      const verticalDistance = Math.abs(this.touchEndY - this.touchStartY);
+
+      // Nur horizontale Swipes berücksichtigen
+      if (
+        Math.abs(horizontalDistance) > swipeThreshold &&
+        verticalDistance < maxVerticalDistance
+      ) {
+        if (horizontalDistance > 0) {
+          // Swipe nach rechts = vorheriges Bild
+          this.previousImage();
+        } else {
+          // Swipe nach links = nächstes Bild
+          this.nextImage();
+        }
+      }
+    }
+  }
+
+  // Gallery Instanz erstellen - wird bei jedem Seitenladen neu initialisiert
+  let villaGalleryInstance: VillaGallery | null = null;
+
+  // Sicherstellen, dass nur eine Instanz erstellt wird
+  function initializeGallery() {
+    if (villaGalleryInstance) {
+      console.log("Gallery bereits initialisiert, überspringe neue Instanz");
+      return villaGalleryInstance;
+    }
+    
+    console.log("Neue Gallery Instanz wird erstellt...");
+    villaGalleryInstance = new VillaGallery();
+    return villaGalleryInstance;
+  }
+
+  // Gallery bei Seitenladen initialisieren
+  const gallery = initializeGallery();
+
+  // Globale Funktionen für onclick und Touch Handler - diese delegieren an die Klasseninstanz
+  function openLightbox(element: any) {
+    if (gallery && gallery.isInitialized) {
+      gallery.openLightbox(element);
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  function closeLightbox(event?: any) {
+    if (gallery && gallery.isInitialized) {
+      gallery.closeLightbox(event);
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  function previousImage() {
+    if (gallery && gallery.isInitialized) {
+      gallery.previousImage();
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  function nextImage() {
+    if (gallery && gallery.isInitialized) {
+      gallery.nextImage();
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  function handleTouchStart(event: any, action: any) {
+    if (gallery && gallery.isInitialized) {
+      gallery.handleTouchStart(event, action);
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  function handleTouchEnd(event: any, action: any) {
+    if (gallery && gallery.isInitialized) {
+      gallery.handleTouchEnd(event, action);
+    } else {
+      console.error("Gallery nicht initialisiert");
+    }
+  }
+
+  // Globale Funktionen an window-Objekt binden für HTML onclick Handler
+  (window as any).openLightbox = openLightbox;
+  (window as any).closeLightbox = closeLightbox;
+  (window as any).previousImage = previousImage;
+  (window as any).nextImage = nextImage;
+  (window as any).handleTouchStart = handleTouchStart;
+  (window as any).handleTouchEnd = handleTouchEnd;
+</script>

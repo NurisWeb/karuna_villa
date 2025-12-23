@@ -1,0 +1,204 @@
+---
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  faqs?: FAQ[];
+}
+
+const {
+  title = "Häufig gestellte Fragen",
+  subtitle = "Hier finden Sie Antworten auf die häufigsten Fragen zu unseren Dienstleistungen.",
+  faqs = [
+    {
+      question: "Wie kann ich einen Termin vereinbaren?",
+      answer:
+        "Sie können ganz einfach über unser Kontaktformular, telefonisch oder per E-Mail einen Termin vereinbaren. Wir melden uns umgehend bei Ihnen, um alle Details zu besprechen.",
+    },
+    {
+      question: "Welche Zahlungsmethoden akzeptieren Sie?",
+      answer:
+        "Wir akzeptieren Barzahlung, Überweisung und EC-Karte. Die Rechnung erhalten Sie nach Abschluss der Arbeiten mit einer Zahlungsfrist von 14 Tagen.",
+    },
+    {
+      question: "Bieten Sie Garantien für Ihre Dienstleistungen an?",
+      answer:
+        "Ja, wir gewähren eine Zufriedenheitsgarantie auf alle unsere Dienstleistungen. Sollten Sie mit dem Ergebnis nicht zufrieden sein, kommen wir kostenlos zurück und beheben etwaige Mängel.",
+    },
+    {
+      question: "Arbeiten Sie auch am Wochenende oder an Feiertagen?",
+      answer:
+        "Ja, bei Bedarf sind wir auch am Wochenende und an Feiertagen für Sie da. Für diese Termine berechnen wir einen Zuschlag, den wir Ihnen im Vorfeld transparent mitteilen.",
+    },
+    {
+      question: "Sind Ihre Mitarbeiter geschult und versichert?",
+      answer:
+        "Alle unsere Mitarbeiter sind umfassend geschult, regelmäßig fortgebildet und selbstverständlich voll versichert. Für etwaige Schäden besteht eine Betriebshaftpflichtversicherung.",
+    },
+    {
+      question: "In welchem Umkreis bieten Sie Ihre Dienstleistungen an?",
+      answer:
+        "Wir sind in einem Umkreis von ca. 50 km um Heilbronn herum tätig. Bei größeren Entfernungen berechnen wir eine Anfahrtspauschale, die wir Ihnen vorab mitteilen.",
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+  <div class="max-w-4xl mx-auto">
+    <!-- Überschrift -->
+    <div class="text-center mb-16">
+      <h2
+        class="text-3xl font-extrabold text-gray-900 sm:text-4xl tracking-tight"
+      >
+        {title}
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- FAQ Akkordeon -->
+    <div class="space-y-6 mt-8" x-data="{selected: null}">
+      {
+        faqs.map((faq, index) => (
+          <div class="bg-white shadow-md rounded-lg overflow-hidden">
+            <button
+              class="flex justify-between w-full px-6 py-5 text-left"
+              x-on:click={`selected !== ${index} ? selected = ${index} : selected = null`}
+              aria-expanded={`selected === ${index}`}
+              aria-controls={`faq-${index}`}
+            >
+              <span class="text-lg font-medium text-gray-900">
+                {faq.question}
+              </span>
+              <span class="ml-6 flex-shrink-0">
+                <svg
+                  x-bind:class={`selected === ${index} ? 'rotate-180 transform' : ''`}
+                  class="h-6 w-6 transition-transform duration-300 text-blue-600"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </span>
+            </button>
+            <div
+              id={`faq-${index}`}
+              x-bind:class={`selected === ${index} ? 'max-h-96' : 'max-h-0'`}
+              class="overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              <div class="px-6 pb-5 text-gray-700 leading-relaxed tracking-wide">
+                {faq.answer}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Zusätzliche Hilfestellung -->
+    <div class="mt-10 bg-blue-50 rounded-lg p-6 border border-blue-100">
+      <div class="flex items-start">
+        <div class="flex-shrink-0">
+          <svg
+            class="h-6 w-6 text-blue-600"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-lg font-medium text-blue-800">
+            Haben Sie weitere Fragen?
+          </h3>
+          <p class="mt-2 text-blue-700">
+            Wenn Ihre Frage hier nicht beantwortet wurde, kontaktieren Sie uns
+            gerne direkt. Wir helfen Ihnen gerne weiter.
+          </p>
+          <div class="mt-4">
+            <a
+              href="/kontakt"
+              class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"
+            >
+              Kontakt aufnehmen
+              <svg
+                class="ml-2 h-5 w-5"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Alpine.js-ähnliche Funktionalität für das FAQ-Akkordeon
+  document.addEventListener("DOMContentLoaded", () => {
+    let selected = null;
+
+    // Alle FAQ-Buttons finden und Click-Event hinzufügen
+    document
+      .querySelectorAll('[aria-controls^="faq-"]')
+      .forEach((button, index) => {
+        button.addEventListener("click", () => {
+          if (selected === index) {
+            selected = null;
+          } else {
+            selected = index;
+          }
+
+          // Alle FAQ-Items aktualisieren
+          document
+            .querySelectorAll('[aria-controls^="faq-"]')
+            .forEach((btn, idx) => {
+              const content = document.getElementById(`faq-${idx}`);
+              const icon = btn.querySelector("svg");
+
+              if (idx === selected) {
+                btn.setAttribute("aria-expanded", "true");
+                content.classList.add("max-h-96");
+                content.classList.remove("max-h-0");
+                icon.classList.add("rotate-180", "transform");
+              } else {
+                btn.setAttribute("aria-expanded", "false");
+                content.classList.remove("max-h-96");
+                content.classList.add("max-h-0");
+                icon.classList.remove("rotate-180", "transform");
+              }
+            });
+        });
+      });
+  });
+</script>
+

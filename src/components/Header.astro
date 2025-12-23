@@ -1,0 +1,446 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/Karuna-Villas-logo-transparent-weisse-schrift.png";
+
+// Aktuelle Seite bestimmen
+const currentPath = Astro.url.pathname;
+const isHomePage = currentPath === "/" || currentPath === "/index.html";
+---
+
+<header
+  id="main-header"
+  class="fixed w-full z-30 bg-gradient-to-b from-black/70 to-transparent backdrop-blur-md shadow-sm transition-all duration-300"
+>
+  <nav class="container mx-auto max-w-screen-2xl px-4">
+    <div class="flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a
+          href="/"
+          class="text-xl font-bold text-gray-800 sm:flex items-center gap-2 py-4 bg-transparent hidden"
+        >
+          <Image
+            src={logo}
+            alt="Logo"
+            width={120}
+            height={120}
+            id="header-logo"
+            class="transition-all duration-300"
+          />
+        </a>
+        <a
+          href="/"
+          class="text-xl font-bold text-gray-800 items-center py-2 bg-transparent block sm:hidden"
+        >
+          <Image
+            src={logo}
+            alt="Logo"
+            width={64}
+            height={64}
+            id="header-logo"
+            class="transition-all duration-300"
+          />
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden flex items-center">
+        <button
+          type="button"
+          id="mobile-menu-button"
+          class="p-2 rounded-md text-gray-100 hover:bg-gray-700/50 focus:outline-none"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex md:items-center md:space-x-8 px-10">
+        <a
+          href={isHomePage ? "#hero" : "/?anchor=hero"}
+          class="text-gray-100 hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium transition-all duration-300 tracking-wide"
+          >Start</a
+        >
+        <a
+          href={isHomePage ? "#about" : "/?anchor=about"}
+          class="text-gray-100 hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium transition-all duration-300 tracking-wide"
+          >About Karuna</a
+        >
+
+        <a
+          href={isHomePage ? "#testimonials" : "/?anchor=testimonials"}
+          class="text-gray-100 hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium transition-all duration-300 tracking-wide"
+          >Testimonials</a
+        >
+
+        <a
+          href={isHomePage ? "#contact" : "/?anchor=contact"}
+          class="bg-orange-300 hover:bg-orange-700 text-white px-4 py-2 rounded-md text-sm md:text-base font-medium transition-all duration-300 tracking-wide ml-3"
+          >Book Now</a
+        >
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2 bg-gray-800">
+      <div class="flex flex-col space-y-2 px-2 pt-2 pb-3">
+        <a
+          href={isHomePage ? "#hero" : "/?anchor=hero"}
+          class="text-white hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium block"
+          >Start</a
+        >
+        <a
+          href={isHomePage ? "#about" : "/?anchor=about"}
+          class="text-white hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium block"
+          >About Karuna Villas</a
+        >
+
+        <a
+          href={isHomePage ? "#testimonials" : "/?anchor=testimonials"}
+          class="text-white hover:text-orange-600 px-3 py-2 text-sm md:text-base font-medium block"
+          >Testimonials</a
+        >
+        <a
+          href={isHomePage ? "#booking" : "/?anchor=booking"}
+          class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-md text-sm md:text-base font-medium block mt-3 tracking-wide"
+          >Book Now</a
+        >
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Debug Info für Entwicklung -->
+<div
+  id="debug-info"
+  style="display: none; position: fixed; bottom: 0; right: 0; z-index: 1000; background: rgba(0,0,0,0.7); color: white; padding: 10px; font-size: 12px; max-width: 300px; max-height: 200px; overflow: auto;"
+>
+</div>
+
+<script is:inline>
+  // Globale Variablen für Event-Listener
+  let headerScrollListener = null;
+  let debugKeyListener = null;
+  let mobileMenuClickListener = null;
+  let mobileLinkListeners = [];
+
+  // Debug-Funktion
+  function debug(msg) {
+    const debugContainer = document.getElementById("debug-info");
+    if (debugContainer) {
+      const time = new Date().toISOString().substr(11, 8);
+      const msgEl = document.createElement("div");
+      msgEl.textContent = `[${time}] ${msg}`;
+      debugContainer.appendChild(msgEl);
+
+      // Scroll nach unten
+      debugContainer.scrollTop = debugContainer.scrollHeight;
+    }
+  }
+
+  // Debug-Modus aktivieren/deaktivieren
+  function toggleDebug() {
+    const debugContainer = document.getElementById("debug-info");
+    if (debugContainer) {
+      if (debugContainer.style.display === "none") {
+        debugContainer.style.display = "block";
+        debug("Debug-Modus aktiviert");
+      } else {
+        debugContainer.style.display = "none";
+      }
+    }
+  }
+
+  // Event-Listener entfernen
+  function removeHeaderEventListeners() {
+    if (headerScrollListener) {
+      window.removeEventListener("scroll", headerScrollListener);
+      headerScrollListener = null;
+    }
+    if (debugKeyListener) {
+      document.removeEventListener("keydown", debugKeyListener);
+      debugKeyListener = null;
+    }
+    if (mobileMenuClickListener) {
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      if (mobileMenuButton) {
+        mobileMenuButton.removeEventListener("click", mobileMenuClickListener);
+        mobileMenuClickListener = null;
+      }
+    }
+    // Mobile Link Listener entfernen
+    mobileLinkListeners.forEach(({ element, listener }) => {
+      element.removeEventListener("click", listener);
+    });
+    mobileLinkListeners = [];
+  }
+
+  // Header Event-Listener initialisieren
+  window.initializeHeaderEventListeners = function initializeHeaderEventListeners() {
+    // Alte Listener entfernen
+    removeHeaderEventListeners();
+
+    debug("Initialisiere Header Event-Listener...");
+
+    // Debug-Taste Event-Listener
+    debugKeyListener = function (e) {
+      if (e.key === "d" && e.ctrlKey) {
+        toggleDebug();
+      }
+    };
+    document.addEventListener("keydown", debugKeyListener);
+
+    // Header Scroll Effekt
+    const header = document.querySelector("header");
+    const logo = document.getElementById("header-logo");
+
+    if (header && logo) {
+      headerScrollListener = () => {
+        // Hero Section Höhe ermitteln
+        const heroSection = document.getElementById("hero");
+        const heroHeight = heroSection
+          ? heroSection.offsetHeight
+          : window.innerHeight;
+
+        // Prüfen ob wir an der Hero Section vorbei gescrollt sind
+        const scrolledPastHero = window.scrollY > heroHeight - 100; // 100px Puffer
+
+        if (scrolledPastHero) {
+          // Header: Hintergrund ändern und Logo verkleinern
+          header.classList.remove("bg-transparent", "backdrop-blur-md");
+          header.classList.add("bg-blue-950", "shadow-md");
+          header.classList.remove("shadow-sm");
+
+          // Logo verkleinern
+          logo.style.width = "80px";
+          logo.style.height = "80px";
+        } else {
+          // Header: Zurück zum ursprünglichen Zustand
+          header.classList.add("bg-transparent", "backdrop-blur-md");
+          header.classList.remove("bg-blue-950", "shadow-md");
+          header.classList.add("shadow-sm");
+
+          // Logo zur ursprünglichen Größe
+          logo.style.width = "120px";
+          logo.style.height = "120px";
+        }
+      };
+      window.addEventListener("scroll", headerScrollListener);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuClickListener = () => {
+        mobileMenu.classList.toggle("hidden");
+      };
+      mobileMenuButton.addEventListener("click", mobileMenuClickListener);
+
+      // Schließe Mobile-Menü bei Klick auf Link
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      mobileLinks.forEach((link) => {
+        const linkListener = () => {
+          mobileMenu.classList.add("hidden");
+        };
+        link.addEventListener("click", linkListener);
+        mobileLinkListeners.push({ element: link, listener: linkListener });
+      });
+    }
+
+    debug("Header Event-Listener erfolgreich initialisiert");
+  };
+
+  // Manuell die Animation-Klassen aktivieren
+  function activateAnimations(sectionId) {
+    debug(`Aktiviere Animationen in Sektion #${sectionId}`);
+
+    // Das Haupt-Element
+    const section = document.getElementById(sectionId);
+    if (!section) {
+      debug(`Sektion #${sectionId} nicht gefunden`);
+      return;
+    }
+
+    // Alle animierbaren Elemente innerhalb der Sektion finden
+    const animatableElements = section.querySelectorAll(
+      ".slide-in-up, .slide-in-left, .slide-in-right"
+    );
+    debug(`${animatableElements.length} animierbare Elemente gefunden`);
+
+    // Nach einer kleinen Verzögerung alle Elemente auf sichtbar setzen
+    setTimeout(() => {
+      animatableElements.forEach((el, index) => {
+        // Leichte Verzögerung zwischen Elementen für schöneren Effekt
+        setTimeout(() => {
+          el.classList.add("visible");
+          debug(`Element ${index + 1} sichtbar geschaltet`);
+        }, index * 50);
+      });
+    }, 100);
+  }
+
+  function scrollToTarget(targetId) {
+    debug(`Versuche zu Element #${targetId} zu scrollen...`);
+
+    // Versuche mehrfach zu scrollen, falls das Element noch nicht geladen ist
+    const maxAttempts = 10; // Mehr Versuche für komplexere Seiten
+    let attempts = 0;
+
+    function attemptScroll() {
+      attempts++;
+      const target = document.getElementById(targetId);
+
+      if (target) {
+        debug(`Element #${targetId} gefunden! Scrolle...`);
+
+        // Warte kurz, damit alle Berechnungen abgeschlossen sind
+        setTimeout(() => {
+          // Header-Höhe berechnen (der feste Header würde sonst das Ziel teilweise verdecken)
+          const headerHeight = header ? header.offsetHeight : 0;
+
+          // Position des Elements im Viewport
+          const rect = target.getBoundingClientRect();
+
+          // Berechne absolute Position und berücksichtige Header-Höhe
+          const absoluteTop = window.pageYOffset + rect.top - headerHeight - 20; // 20px Puffer
+
+          debug(
+            `Scrollposition: ${absoluteTop}px (Element bei ${rect.top}px, Header: ${headerHeight}px)`
+          );
+
+          // Sanft zur Position scrollen
+          window.scrollTo({
+            top: absoluteTop,
+            behavior: "smooth",
+          });
+
+          // Aktiviere alle Animationen in dieser Sektion
+          activateAnimations(targetId);
+
+          // Aktiviere auch alle Animationen in den nachfolgenden Sektionen
+          // Bekannte Reihenfolge der Sektionen
+          const sectionOrder = [
+            "hero",
+            "about",
+            "references",
+            "testimonials",
+            "services",
+            "contact",
+          ];
+          const currentIndex = sectionOrder.indexOf(targetId);
+
+          if (currentIndex !== -1) {
+            // Aktiviere alle nachfolgenden Sektionen mit zunehmender Verzögerung
+            for (let i = currentIndex + 1; i < sectionOrder.length; i++) {
+              const delay = (i - currentIndex) * 200; // Mehr Verzögerung je weiter unten
+              setTimeout(() => {
+                activateAnimations(sectionOrder[i]);
+              }, delay);
+            }
+          }
+        }, 100);
+
+        return true;
+      } else if (attempts < maxAttempts) {
+        debug(
+          `Versuch ${attempts}: Element #${targetId} nicht gefunden, versuche erneut...`
+        );
+        // Zunehmend längere Verzögerung zwischen den Versuchen
+        const delay = Math.min(200 * attempts, 2000);
+        setTimeout(attemptScroll, delay);
+        return false;
+      } else {
+        debug(
+          `Fehler: Element #${targetId} konnte nach ${attempts} Versuchen nicht gefunden werden.`
+        );
+        return false;
+      }
+    }
+
+    // Ersten Versuch starten
+    return attemptScroll();
+  }
+
+  // Aktiviert alle Animationen auf der Seite - für den Fall, dass die Benutzeroberfläche hängt
+  function forceActivateAllAnimations() {
+    debug("Erzwinge Aktivierung aller Animationen auf der Seite");
+
+    const allAnimatableElements = document.querySelectorAll(
+      ".slide-in-up, .slide-in-left, .slide-in-right"
+    );
+    debug(`${allAnimatableElements.length} animierbare Elemente gefunden`);
+
+    allAnimatableElements.forEach((el) => {
+      el.classList.add("visible");
+    });
+  }
+
+  // Prüfe, ob wir einen anchor-Parameter in der URL haben
+  function handleAnchorNavigation() {
+    debug("Prüfe URL auf anchor-Parameter...");
+
+    const url = new URL(window.location.href);
+    const anchor = url.searchParams.get("anchor");
+
+    if (anchor) {
+      debug(`Anchor-Parameter gefunden: ${anchor}`);
+
+      // Parameter aus URL entfernen ohne Neuladen
+      url.searchParams.delete("anchor");
+      window.history.replaceState({}, document.title, url.toString());
+
+      // Zu der angegebenen Sektion scrollen
+      setTimeout(() => {
+        debug("Starte Navigation nach Verzögerung...");
+        scrollToTarget(anchor);
+
+        // Notfall-Plan: Falls immer noch etwas nicht sichtbar ist, nach längerer Zeit alles aktivieren
+        setTimeout(forceActivateAllAnimations, 3000);
+      }, 500); // Längere Verzögerung für sicheres Laden
+    } else {
+      debug("Kein Anchor-Parameter in der URL gefunden.");
+    }
+  }
+
+  // Event-Listener für Anchor-Navigation
+  document.addEventListener("DOMContentLoaded", handleAnchorNavigation);
+  window.addEventListener("load", handleAnchorNavigation);
+  document.addEventListener("astro:page-load", handleAnchorNavigation);
+  document.addEventListener("astro:after-swap", handleAnchorNavigation);
+
+  // Header Event-Listener bei jeder Seite initialisieren
+  document.addEventListener("DOMContentLoaded", initializeHeaderEventListeners);
+  window.addEventListener("load", initializeHeaderEventListeners);
+  document.addEventListener("astro:page-load", initializeHeaderEventListeners);
+  document.addEventListener("astro:after-swap", initializeHeaderEventListeners);
+
+  // Nach dem Laden der Seite alle Animationen aktivieren (Notfall-Fallback)
+  window.addEventListener("load", function () {
+    // Versuche nach 3 Sekunden alle Animationen zu aktivieren,
+    // falls der Benutzer möglicherweise keine Aktion ausgeführt hat
+    setTimeout(forceActivateAllAnimations, 3000);
+  });
+</script>
+
+<style is:global>
+  /* Animation-Override für sofortige Aktivierung bei Navigationsproblemen */
+  .force-visible {
+    opacity: 1 !important;
+    transform: translate(0) !important;
+    transition: none !important;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  content?: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  reverseLayout?: boolean;
+}
+
+const {
+  title = "Unser Leistungsversprechen",
+  subtitle = "Hochwertige und zuverlässige Lösungen für alle Ihre Bedürfnisse",
+  content = [
+    "Wir bieten maßgeschneiderte Lösungen, die genau auf Ihre individuellen Anforderungen abgestimmt sind. Durch unsere langjährige Erfahrung kennen wir die Herausforderungen unserer Kunden und wissen, worauf es ankommt.",
+    "Qualität steht bei uns an erster Stelle. Wir verwenden ausschließlich hochwertige Materialien und arbeiten mit modernsten Methoden, um optimale Ergebnisse zu erzielen. Unsere Mitarbeiter werden regelmäßig geschult und sind stets auf dem neuesten Stand.",
+    "Zuverlässigkeit ist ein weiterer Grundpfeiler unserer Arbeit. Wir halten Termine ein und arbeiten effizient ohne Kompromisse bei der Qualität. Sie können sich darauf verlassen, dass wir unsere Zusagen einhalten.",
+  ],
+  imageSrc = "/images/services/service-quality.jpg",
+  imageAlt = "Professionelle Dienstleistung in Aktion",
+  reverseLayout = false,
+} = Astro.props;
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <!-- Überschrift -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2
+        class="text-3xl font-extrabold text-gray-900 sm:text-4xl tracking-tight"
+      >
+        {title}
+      </h2>
+      <p class="mt-4 text-lg text-gray-600">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Content mit Bild -->
+    <div
+      class={`mt-12 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-12 ${reverseLayout ? "lg:flex lg:flex-row-reverse" : ""}`}
+    >
+      <!-- Textinhalt -->
+      <div class="lg:self-center">
+        <div class="prose prose-lg max-w-none">
+          {
+            content.map((paragraph) => (
+              <p class="text-gray-700 tracking-wide leading-relaxed mb-6">
+                {paragraph}
+              </p>
+            ))
+          }
+        </div>
+
+        <!-- Infoboxen -->
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+            <h3 class="text-lg font-medium text-blue-800 mb-2">
+              Schnelle Bearbeitung
+            </h3>
+            <p class="text-blue-700 text-sm leading-relaxed">
+              Wir reagieren prompt auf Ihre Anfragen und sorgen für eine
+              zeitnahe Umsetzung Ihrer Aufträge.
+            </p>
+          </div>
+          <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+            <h3 class="text-lg font-medium text-blue-800 mb-2">
+              Experten-Beratung
+            </h3>
+            <p class="text-blue-700 text-sm leading-relaxed">
+              Unsere Fachleute beraten Sie ausführlich und finden die optimale
+              Lösung für Ihre individuelle Situation.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bild -->
+      <div class="lg:self-center">
+        <div class="relative">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            class="rounded-xl shadow-xl w-full h-auto object-cover"
+            width="600"
+            height="400"
+          />
+          <!-- Dekorative Elemente -->
+          <div
+            class="absolute -bottom-6 -right-6 w-48 h-48 bg-blue-100 rounded-full opacity-30 z-0"
+          >
+          </div>
+          <div
+            class="absolute -top-4 -left-4 w-24 h-24 bg-blue-200 rounded-full opacity-30 z-0"
+          >
+          </div>
+        </div>
+
+        <!-- Zusätzliche Zitate/Testimonials -->
+        <div
+          class="mt-10 bg-gray-50 p-6 rounded-lg border border-gray-200 relative"
+        >
+          <svg
+            class="absolute top-0 left-0 transform -translate-x-3 -translate-y-3 h-8 w-8 text-gray-200"
+            fill="currentColor"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"
+            ></path>
+          </svg>
+          <p class="relative text-gray-700 italic leading-relaxed">
+            Unsere Kunden schätzen besonders die Zuverlässigkeit und Qualität
+            unserer Arbeit. Wir legen großen Wert auf Präzision und Details.
+          </p>
+          <footer class="mt-4">
+            <p class="text-base font-semibold text-blue-700">
+              Thomas Weber, Geschäftsführer
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

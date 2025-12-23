@@ -1,0 +1,269 @@
+---
+import { Image } from "astro:assets";
+import aboutImage from "../assets/desktop-villas-front-top-view-with-pools.jpg";
+---
+
+<section id="about" class="pb-16 bg-white overflow-hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Überschrift -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        About Karuna Villas
+      </h2>
+      <div class="w-24 h-1 bg-orange-600 mx-auto"></div>
+    </div>
+
+    <!-- Hauptinhalt -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <!-- Bild links mit Animation -->
+      <div class="relative slide-in-left">
+        <div
+          class="absolute -top-5 -left-5 w-full h-full border-2 border-orange-600 rounded-lg z-0"
+        >
+        </div>
+        <div class="relative overflow-hidden rounded-lg z-10">
+          <Image
+            src={aboutImage}
+            alt="Unser Team"
+            class="w-full h-auto object-cover object-center rounded sm:flex hidden"
+            loading="lazy"
+            width={800}
+            height={600}
+            quality={100}
+          />
+          <Image
+            src={aboutImage}
+            alt="Unser Team"
+            class="w-full h-auto object-cover object-center rounded max-h-80 flex sm:hidden"
+            loading="lazy"
+            width={400}
+            height={320}
+            quality={100}
+          />
+        </div>
+      </div>
+
+      <!-- Text rechts mit Animation -->
+      <div class="space-y-6 slide-in-right">
+        <h3 class="text-2xl font-semibold text-gray-900">
+          🌴 About Karuna Villas – Your Private Paradise in Bali
+        </h3>
+        <p class="text-gray-700 leading-relaxed mb-2">
+          Tucked away in the peaceful town of Lovina, Karuna Villas were built
+          with a simple, yet powerful vision: to create your personal paradise
+          on Earth.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-2">
+          Far from the noise and rush of everyday life, these villas offer more
+          than just a place to stay – they are a sanctuary. A space where your
+          body can rest, your mind can breathe, and your soul can recharge.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-2">
+          Lovina, known for its calm beaches, dolphin watching, and rich
+          cultural experiences, is the perfect backdrop for such a retreat.
+          Whether you want to explore waterfalls, soak in natural hot springs,
+          or dive into the local markets and cuisine – everything is just around
+          the corner.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-2">
+          And when you return? You come home to stillness. To a villa designed
+          to help you slow down, reconnect, and feel good again.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-2">
+          At Karuna Villas, every detail – from the architecture to the interior
+          design – was thoughtfully chosen to support relaxation, comfort, and a
+          deep sense of well-being. It's not just a holiday destination. It's
+          your space to pause, reflect, and be.
+        </p>
+
+        <!-- Features mit Icons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+          <div class="flex items-start">
+            <div class="flex-shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-orange-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h4 class="text-lg font-medium text-gray-900">
+                Built for Well-being
+              </h4>
+              <p class="mt-2 text-gray-600">
+                Every villa is thoughtfully designed to promote peace, rest, and
+                comfort — your personal retreat for mind and body.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <div class="flex-shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-orange-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h4 class="text-lg font-medium text-gray-900">
+                Surrounded by Nature
+              </h4>
+              <p class="mt-2 text-gray-600">
+                Nestled in lush greenery and just minutes from the beach, you’re
+                never far from Bali’s most beautiful natural experiences.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <div class="flex-shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-orange-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h4 class="text-lg font-medium text-gray-900">
+                Perfectly Located
+              </h4>
+              <p class="mt-2 text-gray-600">
+                Explore the vibrant town of Lovina — from dolphin tours to hot
+                springs — while enjoying total tranquility at home.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <div class="flex-shrink-0">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-orange-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h4 class="text-lg font-medium text-gray-900">
+                Rooted in Local Culture
+              </h4>
+              <p class="mt-2 text-gray-600">
+                We work hand-in-hand with the local community to bring you an
+                authentic, respectful, and deeply connected experience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="mt-12 w-full mx-auto flex justify-center">
+          <a
+            href="/villas"
+            class="inline-flex items-center px-8 py-4 bg-orange-600 text-white font-semibold rounded-lg hover:bg-orange-700 transition-all duration-200 transform hover:scale-105 shadow-lg"
+          >
+            Discover Our Villas
+
+            <svg
+              class="w-5 h-5 ml-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Animation beim Scrollen */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Einblend-Animationen */
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-80px);
+      transition:
+        opacity 1s ease-out,
+        transform 1.2s ease-out;
+    }
+
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(80px);
+      transition:
+        opacity 1s ease-out,
+        transform 1.2s ease-out;
+    }
+  }
+
+  /* Intersection Observer Unterstützung für Scroll-Trigger */
+  .slide-in-left.visible,
+  .slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+</style>
+
+<script>
+  // Einfacher Intersection Observer für Scroll-Animationen
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    // Beobachte alle Elemente mit Slide-In-Klassen
+    document
+      .querySelectorAll(".slide-in-left, .slide-in-right")
+      .forEach((el) => {
+        observer.observe(el);
+      });
+  });
+</script>

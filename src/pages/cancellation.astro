@@ -1,0 +1,443 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SEO } from "astro-seo";
+import { Head } from "astro-capo";
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="Cancellation Policy | Karuna Villas"
+      description="Cancellation policy and withdrawal terms for bookings with Karuna Villas"
+      openGraph={{
+        basic: {
+          title: "Cancellation Policy | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description:
+            "Cancellation policy and withdrawal terms for bookings with Karuna Villas",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          {
+            rel: "canonical",
+            href: "https://www.karunavillas.com/cancellation",
+          },
+        ],
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            property: "og:url",
+            content: "https://www.karunavillas.com/cancellation",
+          },
+        ],
+      }}
+    />
+  </Head>
+
+  <main class="min-h-screen bg-gray-50">
+    <!-- Header Spacer -->
+
+    <div class="max-w-4xl mx-auto px-4 pb-12 pt-36">
+      <div class="bg-white rounded-lg shadow-sm p-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">
+          Cancellation Policy
+        </h1>
+
+        <!-- Overview -->
+        <section class="mb-8">
+          <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+            <h2 class="text-lg font-semibold text-blue-900 mb-3">
+              Important Notice
+            </h2>
+            <p class="text-blue-800">
+              This cancellation policy applies to all bookings with Karuna
+              Villas. Please read this carefully before making a booking. By
+              confirming your booking, you acknowledge these terms as binding.
+            </p>
+          </div>
+        </section>
+
+        <!-- General Cancellation Terms -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            General Cancellation Terms
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              A cancellation must be made in writing (by email) to
+              <a
+                href="mailto:karunavillas@gmail.com"
+                class="text-blue-600 hover:text-blue-800 underline font-medium"
+              >
+                karunavillas@gmail.com
+              </a>. The cancellation date is determined by the receipt of our
+              written confirmation.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>Important:</strong> Verbal cancellations or cancellations through
+              third parties (travel agencies, booking portals) are only recognized
+              as effective after written confirmation from us.
+            </p>
+            <p class="text-gray-700">
+              For cancellations by the guest, the following cancellation fees
+              apply depending on the time of cancellation:
+            </p>
+          </div>
+        </section>
+
+        <!-- Cancellation Periods and Fees -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Cancellation Periods and Fees
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Standard Rate -->
+            <div class="bg-gray-50 p-6 rounded-lg border-2 border-gray-200">
+              <h3
+                class="text-lg font-semibold text-gray-900 mb-4 flex items-center"
+              >
+                <span class="w-3 h-3 bg-blue-500 rounded-full mr-3"></span>
+                Standard Rate
+              </h3>
+              <div class="space-y-3">
+                <div
+                  class="flex justify-between items-center py-2 border-b border-gray-300"
+                >
+                  <span class="text-gray-700">Up to 60 days before arrival</span
+                  >
+                  <span class="text-green-600 font-medium">Free of charge</span>
+                </div>
+                <div
+                  class="flex justify-between items-center py-2 border-b border-gray-300"
+                >
+                  <span class="text-gray-700">59-30 days before arrival</span>
+                  <span class="text-orange-600 font-medium"
+                    >30% of travel price</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center py-2 border-b border-gray-300"
+                >
+                  <span class="text-gray-700">29-14 days before arrival</span>
+                  <span class="text-red-500 font-medium"
+                    >50% of travel price</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center py-2 border-b border-gray-300"
+                >
+                  <span class="text-gray-700">13-7 days before arrival</span>
+                  <span class="text-red-600 font-medium"
+                    >75% of travel price</span
+                  >
+                </div>
+                <div class="flex justify-between items-center py-2">
+                  <span class="text-gray-700">Less than 7 days</span>
+                  <span class="text-red-700 font-medium"
+                    >100% of travel price</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Flexible Rate -->
+            <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+              <h3
+                class="text-lg font-semibold text-gray-900 mb-4 flex items-center"
+              >
+                <span class="w-3 h-3 bg-green-500 rounded-full mr-3"></span>
+                Flexible Rate (+15% surcharge)
+              </h3>
+              <div class="space-y-3">
+                <div
+                  class="flex justify-between items-center py-2 border-b border-green-300"
+                >
+                  <span class="text-gray-700">Up to 30 days before arrival</span
+                  >
+                  <span class="text-green-600 font-medium">Free of charge</span>
+                </div>
+                <div
+                  class="flex justify-between items-center py-2 border-b border-green-300"
+                >
+                  <span class="text-gray-700">29-14 days before arrival</span>
+                  <span class="text-orange-600 font-medium"
+                    >25% of travel price</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center py-2 border-b border-green-300"
+                >
+                  <span class="text-gray-700">13-7 days before arrival</span>
+                  <span class="text-red-500 font-medium"
+                    >50% of travel price</span
+                  >
+                </div>
+                <div class="flex justify-between items-center py-2">
+                  <span class="text-gray-700">Less than 7 days</span>
+                  <span class="text-red-600 font-medium"
+                    >75% of travel price</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg"
+          >
+            <p class="text-yellow-800">
+              <strong>Note:</strong> For bookings during holidays and high season
+              (December-January, July-August), special cancellation terms apply.
+              These will be communicated upon booking confirmation.
+            </p>
+          </div>
+        </section>
+
+        <!-- Free Cancellation -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Free Cancellation
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              Free cancellation is possible in the following cases:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>
+                Cancellation within the respective free period (see table above)
+              </li>
+              <li>
+                Cancellation due to force majeure (natural disasters, pandemic,
+                political unrest)
+              </li>
+              <li>Travel warning from the Foreign Office for Indonesia/Bali</li>
+              <li>Serious illness or death (with medical certificate)</li>
+            </ul>
+            <p class="text-gray-700">
+              <strong>Important:</strong> For free cancellation due to extraordinary
+              circumstances, appropriate proof is required.
+            </p>
+          </div>
+        </section>
+
+        <!-- Cancellation by Karuna Villas -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Cancellation by Karuna Villas
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              We reserve the right to cancel a booking if:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>The agreed payments are not received on time</li>
+              <li>The villa is not available due to force majeure</li>
+              <li>Construction work or renovations become necessary</li>
+              <li>Official orders prevent the rental</li>
+            </ul>
+            <p class="text-gray-700 mb-4">
+              <strong>Compensation:</strong> In case of cancellation by us, you will
+              receive:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Full refund of all payments made</li>
+              <li>
+                Assistance in finding equivalent alternative accommodation (if
+                available)
+              </li>
+              <li>
+                For short-notice cancellation (less than 30 days): Additional
+                compensation of 10% of the travel price
+              </li>
+            </ul>
+            <p class="text-gray-700">
+              Further claims (e.g. for already booked flights) are excluded,
+              unless the cancellation is due to our fault.
+            </p>
+          </div>
+        </section>
+
+        <!-- Changes and Rebookings -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Changes and Rebookings
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">Date Changes</h3>
+            <p class="text-gray-700 mb-4">
+              Changes to travel dates are free of charge up to 30 days before
+              arrival, provided the desired dates are available.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>Fees for date changes:</strong>
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>29-14 days before arrival: $50 processing fee</li>
+              <li>13-7 days before arrival: $100 processing fee</li>
+              <li>Less than 7 days: No changes possible</li>
+            </ul>
+
+            <h3 class="text-lg font-medium text-gray-900 mb-3 mt-6">
+              Changes in Number of Guests
+            </h3>
+            <p class="text-gray-700 mb-4">
+              Changes in the number of guests are possible up to 14 days before
+              arrival:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+              <li>
+                Reduction in number of guests: Price adjustment according to
+                current price list
+              </li>
+              <li>
+                Increase in number of guests: Only if available, surcharge
+                according to price list
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Refunds -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Refunds and Processing Time
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>Processing Time:</strong> Refunds are processed within 14 working
+              days after receipt of the cancellation.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>Refund Method:</strong> The refund is made to the account or
+              payment method originally used for payment.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>Processing Fee:</strong> For justified cancellations, a processing
+              fee of $25 is retained (waived for free cancellations).
+            </p>
+            <p class="text-gray-700">
+              <strong>Currency:</strong> Refunds are made in the originally paid
+              currency. Currency fluctuations are at the guest's expense.
+            </p>
+          </div>
+        </section>
+
+        <!-- No-Show and Early Departure -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            No-Show and Early Departure
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              No-Show (Non-arrival)
+            </h3>
+            <p class="text-gray-700 mb-4">
+              In case of non-arrival without prior cancellation (no-show), the
+              full travel price will be charged. No refund is possible.
+            </p>
+
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Early Departure
+            </h3>
+            <p class="text-gray-700 mb-4">
+              For early departure for personal reasons, no refund is given for
+              unused nights.
+            </p>
+            <p class="text-gray-700">
+              <strong>Exception:</strong> For early departure due to serious illness
+              with medical certificate, a partial refund may be granted.
+            </p>
+          </div>
+        </section>
+
+        <!-- Travel Insurance -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Recommendation: Travel Insurance
+          </h2>
+          <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+            <p class="text-blue-800 mb-4">
+              <strong>Important Notice:</strong> We strongly recommend purchasing
+              trip cancellation and trip interruption insurance.
+            </p>
+            <p class="text-blue-800 mb-4">
+              Travel insurance can protect you from financial losses in case of:
+            </p>
+            <ul class="list-disc list-inside text-blue-800 mb-4 ml-4">
+              <li>Illness, accident, or death</li>
+              <li>Unemployment or reduced working hours</li>
+              <li>Serious damage to property</li>
+              <li>Court summons as a witness</li>
+            </ul>
+            <p class="text-blue-800">
+              Travel insurance should be purchased immediately after booking.
+            </p>
+          </div>
+        </section>
+
+        <!-- Contact for Cancellations -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Contact for Cancellations
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              For cancellations and changes, please contact exclusively:
+            </p>
+            <div class="border-l-4 border-red-500 pl-4 mb-4">
+              <p class="text-gray-700 mb-2">
+                <strong>Email:</strong>
+                <a
+                  href="mailto:karunavillas@gmail.com"
+                  class="text-blue-600 hover:text-blue-800 underline"
+                >
+                  karunavillas@gmail.com
+                </a>
+              </p>
+              <p class="text-gray-700 mb-2">
+                <strong>Phone:</strong> +62 878-5776-2777
+              </p>
+              <p class="text-gray-700">
+                <strong>Subject:</strong> "Cancellation - [Booking Number]"
+              </p>
+            </div>
+            <p class="text-gray-700 mb-4">
+              <strong>Required information for cancellations:</strong>
+            </p>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+              <li>Full name of the person who made the booking</li>
+              <li>Booking number or booking date</li>
+              <li>Desired cancellation date</li>
+              <li>
+                Reason for cancellation (if relevant for free cancellation)
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Footer Notice -->
+        <div class="border-t pt-6 mt-8">
+          <p class="text-sm text-gray-600 text-center">
+            This cancellation policy was created on {
+              new Date().toLocaleDateString("en-US")
+            }
+            and is part of our Terms and Conditions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

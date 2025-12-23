@@ -1,0 +1,644 @@
+---
+// Props für importierte Bilder
+interface Props {
+  logo: ImageMetadata;
+  screenCleaning: ImageMetadata;
+}
+
+const { logo, screenCleaning } = Astro.props;
+
+import { Image } from "astro:assets";
+---
+
+<section
+  class="case-study-section bg-gradient-to-b from-blue-600 via-blue-400 to-white"
+>
+  <div class="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
+    <div class="text-center p-4 bg-white rounded-lg shadow-md slide-in-up">
+      <Image
+        src={logo}
+        alt="Lunar Clean Logo"
+        class="object-contain w-auto h-20 mx-auto dark:hidden"
+        width={200}
+        height={80}
+      />
+      <Image
+        src={logo}
+        alt="Lunar Clean Logo"
+        class="hidden object-contain w-auto h-20 mx-auto dark:block"
+        width={200}
+        height={80}
+      />
+
+      <div
+        class="flex flex-col items-center justify-center gap-4 mt-4 sm:mt-5 sm:gap-8 sm:flex-row"
+      >
+        <a
+          href="#contact"
+          title=""
+          class="inline-flex items-center text-base font-semibold leading-tight text-primary-600 hover:underline dark:text-primary-500"
+        >
+          Kontakt aufnehmen
+          <svg
+            aria-hidden="true"
+            class="w-4 h-4 ml-1.5"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"></path>
+          </svg>
+        </a>
+
+        <a
+          href="#services"
+          title=""
+          class="inline-flex items-center text-base font-semibold leading-tight text-primary-600 hover:underline dark:text-primary-500"
+        >
+          Unsere Dienstleistungen
+          <svg
+            aria-hidden="true"
+            class="w-4 h-4 ml-1.5"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="max-w-5xl mx-auto mt-8 lg:mt-16 slide-in-up"
+      style="transition-delay: 100ms;"
+    >
+      <Image
+        src={screenCleaning}
+        alt="Professionelle Gebäudereinigung"
+        class="w-full rounded-lg shadow-lg"
+        width={1200}
+        height={800}
+      />
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 mt-8 lg:gap-16 lg:grid-cols-2 lg:mt-16">
+      <div
+        class="bg-white p-6 rounded-lg shadow-md slide-in-left"
+        style="transition-delay: 200ms;"
+      >
+        <div>
+          <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white">
+            Überblick
+          </h3>
+          <p class="mt-2 text-lg font-normal text-gray-500 dark:text-gray-400">
+            Seit 2010 bietet Lunar Clean professionelle
+            Gebäudereinigungsdienstleistungen für gewerbliche und private Kunden
+            in ganz Deutschland an. Mit unseren maßgeschneiderten
+            Reinigungslösungen, umweltfreundlichen Produkten und zuverlässigen
+            Teams haben wir uns als führendes Unternehmen in der
+            Reinigungsbranche etabliert.
+          </p>
+        </div>
+
+        <ul class="grid grid-cols-1 mt-8 sm:grid-cols-2 gap-x-4 gap-y-3">
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Unterhaltsreinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Büroreinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Fensterreinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Teppichreinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Grundreinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Baureinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Industriereinigung
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <svg
+              class="w-5 h-5 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            <span
+              class="text-base font-normal text-gray-500 dark:text-gray-400"
+            >
+              Desinfektion
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="space-y-8 bg-white p-6 rounded-lg shadow-md slide-in-right"
+        style="transition-delay: 200ms;"
+      >
+        <div>
+          <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white">
+            Hintergrund
+          </h3>
+          <p class="mt-2 text-lg font-normal text-gray-500 dark:text-gray-400">
+            Im Jahr 2023 hat Lunar Clean seine Präsenz auf über 25 Standorte in
+            Deutschland erweitert. Obwohl das Unternehmen digital bereits
+            präsent war, fehlte eine durchdachte Strategie. Unsere
+            Hauptzielgruppe der Gewerbe- und Privatkunden war so engagiert und
+            loyal wie eh und je, doch die Marke war dem einfachen
+            Erscheinungsbild der Anfangsjahre entwachsen. Es war Zeit, zu
+            zeigen, dass wir eine starke Marke sind, die sich in eine neue
+            Richtung bewegt - und das mit hohem Tempo.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white">
+            Die Herausforderung
+          </h3>
+          <p class="mt-2 text-lg font-normal text-gray-500 dark:text-gray-400">
+            Die neue Website von Lunar Clean sollte den Ton für alle zukünftigen
+            Marketinginitiativen setzen. Daher benötigte die Marke eine
+            Plattform, um ihre neue Identität so schnell wie möglich zu
+            präsentieren. Ein enger Zeitrahmen, gepaart mit der Tatsache, dass
+            das neue Management-Team noch erforschte, wie die Marke von dem, was
+            sie früher war, zu dem, was sie sein sollte, verändert werden
+            konnte, bedeutete, dass eine kollaborative Arbeitsweise ein Muss
+            war.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Sektion -->
+    <div
+      class="max-w-4xl mx-auto mt-16 bg-white rounded-xl shadow-xl overflow-hidden slide-in-up"
+      style="transition-delay: 300ms;"
+    >
+      <div class="p-8">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">
+          Häufig gestellte Fragen
+        </h2>
+        <p class="text-gray-600 text-center mb-10 max-w-3xl mx-auto">
+          Hier finden Sie Antworten auf die häufigsten Fragen zu unseren
+          professionellen Reinigungsdienstleistungen
+        </p>
+
+        <div class="space-y-4">
+          <!-- FAQ Item 1 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Wie oft sollte eine professionelle Gebäudereinigung
+                durchgeführt werden?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Die Häufigkeit hängt von verschiedenen Faktoren ab: Größe des
+                Gebäudes, Anzahl der Mitarbeiter oder Bewohner, Art der Nutzung
+                und individuellen Anforderungen. Für Bürogebäude empfehlen wir
+                in der Regel eine tägliche Grundreinigung und vierteljährliche
+                Tiefenreinigungen. Wir erstellen gerne einen individuellen
+                Reinigungsplan, der genau auf Ihre Bedürfnisse zugeschnitten
+                ist.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Welche Reinigungsmittel verwenden Sie?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Wir verwenden ausschließlich umweltfreundliche und zertifizierte
+                Reinigungsmittel, die effektiv sind, ohne die Gesundheit Ihrer
+                Mitarbeiter oder die Umwelt zu gefährden. Unsere Produkte sind
+                biologisch abbaubar und frei von aggressiven Chemikalien. Auf
+                Wunsch können wir auch spezielle hypoallergene Reinigungsmittel
+                für Menschen mit Allergien oder Atemwegserkrankungen einsetzen.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Was kostet eine professionelle Reinigung?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Die Kosten variieren je nach Größe der zu reinigenden Fläche,
+                Art der Reinigung, Häufigkeit und spezifischen Anforderungen.
+                Wir bieten maßgeschneiderte Lösungen mit transparenter
+                Preisgestaltung an. Nach einer kostenlosen Besichtigung Ihrer
+                Räumlichkeiten erstellen wir ein individuelles Angebot ohne
+                versteckte Kosten. Kontaktieren Sie uns für eine unverbindliche
+                Beratung und ein kostenloses Angebot.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Sind Ihre Reinigungskräfte qualifiziert und versichert?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Ja, alle unsere Mitarbeiter sind professionell geschult,
+                erfahren und umfassend versichert. Wir führen regelmäßige
+                Schulungen durch, um sicherzustellen, dass unser Team mit den
+                neuesten Reinigungstechniken und -geräten vertraut ist. Zudem
+                sind wir vollständig haftpflichtversichert, um Ihre Immobilie
+                und Ihr Eigentum zu schützen.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Können Sie auch kurzfristige oder einmalige Reinigungen
+                durchführen?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Selbstverständlich! Neben regelmäßigen
+                Reinigungsdienstleistungen bieten wir auch einmalige und
+                kurzfristige Reinigungen an. Ob nach einem Umzug, einer
+                Renovierung, einem Event oder als Grundreinigung vor besonderen
+                Anlässen – wir sind flexibel und passen uns Ihren Bedürfnissen
+                an. Auch für Notfallreinigungen stehen wir zur Verfügung.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 6 -->
+          <div
+            class="faq-item border border-gray-200 rounded-lg overflow-hidden"
+          >
+            <button
+              class="faq-button flex items-center justify-between w-full p-5 text-left bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span class="text-lg font-medium text-gray-900"
+                >Wie läuft die Qualitätskontrolle bei Ihnen ab?</span
+              >
+              <svg
+                class="faq-icon w-6 h-6 text-blue-600 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div
+              class="faq-content hidden p-5 bg-gray-50 border-t border-gray-200"
+            >
+              <p class="text-gray-600">
+                Qualität steht bei uns an erster Stelle. Wir führen regelmäßige
+                Inspektionen durch und verwenden detaillierte Checklisten, um
+                sicherzustellen, dass unsere hohen Standards eingehalten werden.
+                Zusätzlich bitten wir um regelmäßiges Feedback unserer Kunden.
+                Jeder Kunde erhält einen persönlichen Ansprechpartner, der für
+                die Qualitätssicherung verantwortlich ist und bei Fragen oder
+                Anliegen sofort zur Verfügung steht.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const faqButtons = document.querySelectorAll(".faq-button");
+
+    faqButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const faqItem = button.parentElement;
+        const content = button.nextElementSibling;
+        const icon = button.querySelector(".faq-icon");
+
+        // Toggle the current item
+        if (content) content.classList.toggle("hidden");
+        if (icon) icon.classList.toggle("rotate-180");
+
+        // Optional: Close other items
+        faqButtons.forEach((otherButton) => {
+          if (otherButton !== button) {
+            const otherContent = otherButton.nextElementSibling;
+            const otherIcon = otherButton.querySelector(".faq-icon");
+            if (otherContent) otherContent.classList.add("hidden");
+            if (otherIcon) otherIcon.classList.remove("rotate-180");
+          }
+        });
+      });
+    });
+
+    // Animation mit Intersection Observer
+    const animateItems = document.querySelectorAll(
+      ".slide-in-up, .slide-in-left, .slide-in-right"
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    // Beobachte alle Elemente mit Animation-Klassen
+    animateItems.forEach((el) => {
+      observer.observe(el);
+    });
+  });
+</script>
+
+<style>
+  /* Dezenter Hintergrund-Gradient */
+  .case-study-section {
+    background-image: linear-gradient(to bottom, #2563eb, #60a5fa, #f8fafc);
+    background-size: 100% 100%;
+  }
+
+  /* Animations */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide-in-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 0.8s ease-out,
+        transform 1s ease-out;
+    }
+
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition:
+        opacity 0.8s ease-out,
+        transform 1s ease-out;
+    }
+
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition:
+        opacity 0.8s ease-out,
+        transform 1s ease-out;
+    }
+
+    .slide-in-up.visible,
+    .slide-in-left.visible,
+    .slide-in-right.visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+  }
+</style>

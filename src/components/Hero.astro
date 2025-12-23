@@ -1,0 +1,229 @@
+---
+import { Image } from "astro:assets";
+import heroBg from "../assets/desktop-hero-background-villa-front-view-with-pool-and-a-garden.jpg";
+---
+
+<section
+  id="hero"
+  class="relative [height:100vh] [min-height:875px] [max-height:1200px] flex items-center overflow-hidden pt-36 sm:pt-20 md:flex md:items-center md:justify-start"
+>
+  <!-- Hintergrundbild mit optimiertem Laden -->
+  <div class="absolute inset-0 z-0">
+    <Image
+      src={heroBg}
+      alt="Hintergrund"
+      class="w-full h-full object-cover"
+      width="1920"
+      height="1080"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Link zum Preloaden des Hero-Bildes -->
+  <link rel="preload" href={heroBg.src} as="image" />
+
+  <!-- Gradient Overlay für bessere Lesbarkeit -->
+
+  <!-- Hauptinhalt -->
+  <div
+    class="flex flex-col items-center justify-center mx-auto px-8 max-w-screen-2xl relative z-20 pb-40"
+  >
+    <div class="max-w-2xl text-center">
+      <h1
+        class="hero-title xl:text-8xl text-6xl lg:text-7xl font-extrabold tracking-tighter sm:tracking-tight text-white mb-4 leading-tighter text-center balance"
+      >
+        Welcome to Karuna Villas
+      </h1>
+
+      <p
+        class="hero-text text-lg sm:text-xl text-gray-200 mb-8 leading-relaxed tracking-wide bg-opacity-80 rounded-md balance"
+      >
+        Ideal for couples & families – Beach proximity, fast WiFi, reliable
+        Service.
+      </p>
+
+      <div
+        class="hero-buttons flex flex-col items-center justify-center sm:flex-row gap-4"
+      >
+        <a
+          href="#booking"
+          class="group relative px-6 py-3 bg-orange-400 hover:bg-orange-500 text-white text-center tracking-wide font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+        >
+          Check Availability
+        </a>
+        <a
+          href="/villas"
+          class="border border-orange-400 text-white bg-gray-800 bg-opacity-20 hover:bg-orange-50 font-medium px-6 py-3 rounded-full text-center tracking-wide transition-all duration-300"
+        >
+          Discover Karuna Villas
+        </a>
+      </div>
+
+      <!-- USP Chips - dezent platziert für den dritten Blick -->
+      <div
+        class="hero-usps mt-8 flex flex-wrap justify-center gap-4 sm:gap-6 max-w-lg mx-auto"
+      >
+        <span
+          class="bg-gray-800/50 backdrop-blur-sm text-gray-100 text-xs sm:text-sm px-3 py-1.5 rounded-full border border-white/20 tracking-wide font-bold"
+        >
+          Private Pool
+        </span>
+        <span
+          class="bg-gray-800/50 backdrop-blur-sm text-gray-100 text-xs sm:text-sm px-3 py-1.5 rounded-full border border-white/20 tracking-wide font-bold"
+        >
+          Top Location (Beach proximity)
+        </span>
+        <span
+          class="bg-gray-800/50 backdrop-blur-sm text-gray-100 text-xs sm:text-sm px-3 py-1.5 rounded-full border border-white/20 tracking-wide font-bold"
+        >
+          Airport-Transfer
+        </span>
+        <span
+          class="bg-gray-800/50 backdrop-blur-sm text-gray-100 text-xs sm:text-sm px-3 py-1.5 rounded-full border border-white/20 tracking-wide font-bold"
+        >
+          German-speaking Contact
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrolldown Button -->
+  <div
+    class="hero-scroll absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center"
+  >
+    <a
+      href="#about"
+      class="text-gray-700 hover:text-orange-600 transition-all duration-300 tracking-wide scroll-btn"
+      aria-label="Scroll to About Us"
+    >
+      <span class="sr-only">Scroll to About Us</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-10 w-10"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  #hero {
+    perspective: 1000px;
+  }
+
+  .balance {
+    text-wrap: balance;
+  }
+
+  /* Verbesserte Animationen */
+  .hero-title {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeSlideDown 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  }
+
+  .hero-text {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+    animation-delay: 0.3s;
+  }
+
+  .hero-buttons {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+    animation-delay: 0.6s;
+  }
+
+  .hero-usps {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+    animation-delay: 0.9s;
+  }
+
+  .hero-scroll {
+    opacity: 0;
+    animation: fadeInBounce 1s ease-out forwards 1.2s;
+  }
+
+  /* Scroll-Button-Animation */
+  .scroll-btn svg {
+    transition: transform 0.3s ease-out;
+  }
+
+  .scroll-btn:hover svg {
+    transform: translateY(5px);
+  }
+
+  @keyframes fadeSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInBounce {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
+    60% {
+      opacity: 1;
+      transform: translate(-50%, -5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  /* Pulse-Animation für den Scroll-Button */
+  .hero-scroll svg {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+</style>

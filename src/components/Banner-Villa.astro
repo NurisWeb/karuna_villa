@@ -1,0 +1,186 @@
+---
+import { Image } from "astro:assets";
+import bannerBg from "../assets/background-banner.jpg";
+import bannerPoolBg from "../assets/background-banner-pool-and-garden-view.jpg";
+---
+
+<section
+  id="villa-banner"
+  class="relative min-h-[80vh] flex items-center overflow-hidden py-16 md:py-0"
+>
+  <!-- Preload für die Bilder -->
+  <link rel="preload" href={bannerBg.src} as="image" />
+  <link rel="preload" href={bannerPoolBg.src} as="image" />
+
+  <!-- Hintergrundbild Desktop -->
+  <div class="absolute inset-0 z-0 hidden md:block">
+    <Image
+      src={bannerBg}
+      alt="Villa Banner Background"
+      class="w-full h-full object-cover"
+      width="1920"
+      height="1080"
+      loading="eager"
+    />
+  </div>
+
+  <!-- Hintergrundbild Mobile -->
+  <div class="absolute inset-0 z-0 md:hidden">
+    <Image
+      src={bannerPoolBg}
+      alt="Villa Pool Banner Background"
+      class="w-full h-full object-cover"
+      width="1920"
+      height="1080"
+      loading="eager"
+    />
+  </div>
+
+  <!-- Logo-farbiger Gradient Overlay für bessere Lesbarkeit -->
+  <div
+    class="absolute inset-0 z-10 bg-gradient-to-r from-black via-black/50 to-transparent"
+  >
+  </div>
+
+  <!-- Logo-farbiger Overlay für Lücken -->
+  <div class="absolute inset-0 z-5 bg-orange-700/20"></div>
+
+  <!-- Hauptinhalt -->
+  <div class="container mx-auto px-6 lg:px-8 relative z-20">
+    <div class="max-w-3xl">
+      <!-- Haupttitel -->
+      <h2
+        class="text-4xl xl:text-5xl font-extrabold text-white mb-6 leading-tight"
+      >
+        Escape to
+        <span class="text-orange-300 block">Paradise</span>
+      </h2>
+
+      <!-- Untertitel -->
+      <p
+        class="text-base sm:text-lg text-gray-100 mb-8 leading-relaxed max-w-2xl"
+      >
+        Experience luxury like never before in our exclusive Bali villas. Where
+        breathtaking views meet unparalleled comfort and authentic Indonesian
+        hospitality.
+      </p>
+
+      <!-- Features Liste -->
+      <div class="flex flex-wrap gap-4 mb-8">
+        <div class="flex items-center text-white/90">
+          <svg
+            class="w-5 h-5 text-orange-300 mr-2"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd"></path>
+          </svg>
+          Private Pool & Garden
+        </div>
+        <div class="flex items-center text-white/90">
+          <svg
+            class="w-5 h-5 text-orange-300 mr-2"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd"></path>
+          </svg>
+          Premium Location
+        </div>
+        <div class="flex items-center text-white/90">
+          <svg
+            class="w-5 h-5 text-orange-300 mr-2"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd"></path>
+          </svg>
+          Concierge Service
+        </div>
+      </div>
+
+      <!-- Call-to-Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <button
+          onclick="document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })"
+          class="group relative px-8 py-4 bg-orange-400 hover:bg-orange-500 text-white text-center tracking-wide font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+        >
+          <span class="relative z-10">Book Your Stay</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-orange-300 to-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          >
+          </div>
+        </button>
+
+        <a
+          href="/villas"
+          class="px-8 py-4 border-2 border-white text-white text-center tracking-wide font-bold text-lg rounded-full hover:bg-white hover:text-orange-600 transition-all duration-300"
+        >
+          View Gallery
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+    <div class="animate-bounce">
+      <svg
+        class="w-6 h-6 text-white/70"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Zusätzliche Animationen */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #villa-banner h2,
+  #villa-banner p,
+  #villa-banner div {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  #villa-banner p {
+    animation-delay: 0.2s;
+  }
+
+  #villa-banner div:last-child {
+    animation-delay: 0.4s;
+  }
+
+  /* Responsive Optimierungen */
+  @media (max-width: 640px) {
+    #villa-banner {
+      min-height: 70vh;
+    }
+  }
+</style>

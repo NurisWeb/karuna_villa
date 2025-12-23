@@ -1,0 +1,354 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SEO } from "astro-seo";
+import { Head } from "astro-capo";
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="Terms and Conditions | Karuna Villas"
+      description="Terms and conditions for booking vacation villas with Karuna Villas"
+      openGraph={{
+        basic: {
+          title: "Terms and Conditions | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description:
+            "Terms and conditions for booking vacation villas with Karuna Villas",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          { rel: "canonical", href: "https://www.karunavillas.com/terms" },
+        ],
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            property: "og:url",
+            content: "https://www.karunavillas.com/terms",
+          },
+        ],
+      }}
+    />
+  </Head>
+
+  <main class="min-h-screen bg-gray-50">
+    <!-- Header Spacer -->
+
+    <div class="max-w-4xl mx-auto px-4 pb-12 pt-36">
+      <div class="bg-white rounded-lg shadow-sm p-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">
+          Terms and Conditions
+        </h1>
+
+        <!-- Scope of Application -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 1 Scope of Application and Contracting Parties
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              These Terms and Conditions apply to all bookings and rentals of
+              vacation accommodations through Karuna Villas.
+            </p>
+            <div class="border-l-4 border-blue-500 pl-4 mb-4">
+              <p class="text-gray-700 mb-2">
+                <strong>Contracting Party:</strong>
+              </p>
+              <p class="text-gray-700 mb-2">Karuna Villas</p>
+              <p class="text-gray-700 mb-2">Owner: Ketut Titin Septiantari</p>
+              <p class="text-gray-700 mb-2">BR Dinas Kalibukbuk GG Seruni</p>
+              <p class="text-gray-700 mb-2">Kalibukbuk, Buleleng, Indonesia</p>
+              <p class="text-gray-700 mb-2">Phone: +62 878-5776-2777</p>
+              <p class="text-gray-700">Email: karunavillas@gmail.com</p>
+            </div>
+            <p class="text-gray-700">
+              The contract is concluded between the tenant (guest) and Karuna
+              Villas.
+            </p>
+          </div>
+        </section>
+
+        <!-- Booking and Contract Conclusion -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 2 Booking and Contract Conclusion
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>2.1 Booking Inquiry:</strong> By submitting a booking inquiry,
+              the guest makes a binding offer to conclude an accommodation contract.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>2.2 Booking Confirmation:</strong> The contract is concluded
+              through our written booking confirmation via email. We reserve the
+              right to reject a booking inquiry without giving reasons.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>2.3 Payment Terms:</strong> After receiving the booking confirmation,
+              a deposit of 30% of the total price must be paid within 7 days. The
+              remaining amount is due 30 days before arrival.
+            </p>
+            <p class="text-gray-700">
+              <strong>2.4 Payment Methods:</strong> Payment is made by bank transfer
+              or by arrangement on-site in cash (USD or IDR). Credit card payments
+              are possible by arrangement.
+            </p>
+          </div>
+        </section>
+
+        <!-- Prices and Services -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 3 Prices and Services
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>3.1 Rental Price:</strong> The rental price applies to the
+              specified number of persons and the booked period. All prices are final
+              prices and include all applicable taxes.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>3.2 Included Services:</strong> The rental price includes:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Use of the villa according to the property description</li>
+              <li>Bed linen and towels</li>
+              <li>Final cleaning</li>
+              <li>WiFi usage</li>
+              <li>Pool and garden use</li>
+            </ul>
+            <p class="text-gray-700 mb-4">
+              <strong>3.3 Additional Costs:</strong> The following services are not
+              included in the rental price:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Food and beverages</li>
+              <li>Additional cleaning during the stay</li>
+              <li>Laundry service</li>
+              <li>Transportation and excursions</li>
+              <li>Massage and spa services</li>
+            </ul>
+            <p class="text-gray-700">
+              <strong>3.4 Security Deposit:</strong> Upon arrival, a security deposit
+              of 200 USD must be deposited. This will be refunded upon proper return
+              of the villa.
+            </p>
+          </div>
+        </section>
+
+        <!-- Check-in and Check-out -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 4 Check-in and Check-out
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>4.1 Check-in:</strong> The villa is available from 3:00 PM.
+              If you arrive earlier, the villa may be available earlier depending
+              on availability.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>4.2 Check-out:</strong> The villa must be vacated by 11:00
+              AM on the day of departure. A later departure is possible by arrangement
+              and for an additional fee.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>4.3 Key Handover:</strong> The key handover is done personally
+              by our staff on-site. Please notify us of your planned arrival time
+              in advance.
+            </p>
+            <p class="text-gray-700">
+              <strong>4.4 Late Arrival:</strong> In case of late arrival without
+              notification, we reserve the right to cancel the booking after 24 hours.
+            </p>
+          </div>
+        </section>
+
+        <!-- Terms of Use -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 5 Terms of Use and House Rules
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>5.1 Number of Persons:</strong> The villa may only be used
+              by the registered number of persons. Overnight stays by additional
+              persons require our consent and are subject to a fee.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>5.2 House Rules:</strong> The guest undertakes to comply with
+              the house rules:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Respectful treatment of the furnishings and staff</li>
+              <li>No excessive noise, especially after 10:00 PM</li>
+              <li>Smoking only in designated areas</li>
+              <li>No parties or events without prior approval</li>
+              <li>Pets only by prior arrangement</li>
+            </ul>
+            <p class="text-gray-700 mb-4">
+              <strong>5.3 Guest Liability:</strong> The guest is liable for all damages
+              caused by them, their travel companions, or visitors.
+            </p>
+            <p class="text-gray-700">
+              <strong>5.4 Pool Use:</strong> Pool use is at your own risk. Children
+              must be supervised at all times.
+            </p>
+          </div>
+        </section>
+
+        <!-- Cancellation and Withdrawal -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 6 Cancellation and Withdrawal
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              Detailed cancellation terms can be found in our
+              <a
+                href="/cancellation"
+                class="text-blue-600 hover:text-blue-800 underline"
+              >
+                Cancellation Policy
+              </a>.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>6.1 Withdrawal by Us:</strong> We may withdraw from the contract
+              if:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>The guest is in default of payment despite a reminder</li>
+              <li>The villa is not available due to force majeure</li>
+              <li>The guest violates the house rules</li>
+            </ul>
+            <p class="text-gray-700">
+              <strong>6.2 Alternative Accommodation:</strong> If the booked villa
+              is not available, we will endeavor to provide equivalent alternative
+              accommodation.
+            </p>
+          </div>
+        </section>
+
+        <!-- Liability and Warranty -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 7 Liability and Warranty
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>7.1 Our Liability:</strong> We are only liable for damages
+              that are due to intentional or grossly negligent behavior on our part.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>7.2 Defect Notification:</strong> Defects must be reported
+              to us immediately so that we can remedy them. If the guest fails to
+              report defects, they cannot assert reduction claims.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>7.3 Force Majeure:</strong> We are not liable for service disruptions
+              due to force majeure (natural disasters, pandemic, political unrest).
+            </p>
+            <p class="text-gray-700">
+              <strong>7.4 Valuables:</strong> We assume no liability for theft or
+              loss of valuables, money, or personal belongings.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data Protection -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 8 Data Protection
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              We treat your personal data confidentially and in accordance with
+              statutory data protection regulations.
+            </p>
+            <p class="text-gray-700">
+              Detailed information about data protection can be found in our
+              <a
+                href="/privacy-policy"
+                class="text-blue-600 hover:text-blue-800 underline"
+              >
+                Privacy Policy
+              </a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- Final Provisions -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 9 Final Provisions
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              <strong>9.1 Choice of Law:</strong> These Terms and Conditions and
+              all legal relationships between the parties are governed by German
+              law.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>9.2 Place of Jurisdiction:</strong> The place of jurisdiction
+              for all disputes is, insofar as legally permissible, the seat of the
+              company.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>9.3 Severability Clause:</strong> Should individual provisions
+              of these Terms and Conditions be invalid, the validity of the remaining
+              provisions remains unaffected.
+            </p>
+            <p class="text-gray-700">
+              <strong>9.4 Contract Language:</strong> The contract language is English.
+              In case of translations into other languages, the English version shall
+              prevail in case of doubt.
+            </p>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            § 10 Contact and Complaints
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              For questions about these terms and conditions or complaints,
+              please contact:
+            </p>
+            <div class="border-l-4 border-green-500 pl-4">
+              <p class="text-gray-700 mb-2"><strong>Karuna Villas</strong></p>
+              <p class="text-gray-700 mb-2">Email: karunavillas@gmail.com</p>
+              <p class="text-gray-700">Phone: +62 878-5776-2777</p>
+            </div>
+            <p class="text-gray-700 mt-4">
+              We strive to respond to all inquiries within 24 hours.
+            </p>
+          </div>
+        </section>
+
+        <!-- Footer Notice -->
+        <div class="border-t pt-6 mt-8">
+          <p class="text-sm text-gray-600 text-center">
+            These Terms and Conditions were created on {
+              new Date().toLocaleDateString("en-US")
+            }
+            and take effect immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

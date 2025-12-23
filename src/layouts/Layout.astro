@@ -1,0 +1,250 @@
+---
+// Import Flowbite für die UI-Komponenten
+import "flowbite";
+import { Head } from "astro-capo";
+import { ViewTransitions } from "astro:transitions";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Karuna Villas | Hotel in Lovina",
+  description = "Karuna Villas is your spa place, for a little bit of heaven on earth. ",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="de" style="scroll-behavior: smooth;">
+  <Head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favion.png" />
+    <link rel="apple-touch-icon" href="/favion.png" />
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/global.css" />
+    <ViewTransitions />
+  </Head>
+  <body class="bg-gray-50">
+    <slot />
+    
+    <!-- Globales Script für JavaScript-Reinitialisierung bei Navigation -->
+    <script is:inline>
+      // Globale Funktion für JavaScript-Reinitialisierung
+      function reinitializeAllScripts() {
+        console.log('🔄 Reinitialisiere alle JavaScript-Funktionen...');
+        
+        // Header-Funktionen reinitialisieren
+        if (typeof window.initializeHeaderEventListeners === 'function') {
+          window.initializeHeaderEventListeners();
+        }
+        
+        // Gallery Carousel reinitialisieren
+        if (document.getElementById('gallery-carousel')) {
+          initializeGalleryCarousel();
+        }
+        
+        // Booking Widget reinitialisieren
+        if (document.querySelector('[data-form-id="861d191a297124eb"]')) {
+          reinitializeSirvoyWidget();
+        }
+        
+        // Flowbite reinitialisieren
+        if (typeof window.Flowbite !== 'undefined') {
+          window.Flowbite.initFlowbite();
+        }
+        
+        // CSS-Animationen neu starten
+        restartCSSAnimations();
+        
+        console.log('✅ Alle JavaScript-Funktionen erfolgreich reinitialisiert');
+      }
+      
+      // Gallery Carousel Reinitialisierung
+      function initializeGalleryCarousel() {
+        setTimeout(() => {
+          const carousel = document.getElementById("gallery-carousel");
+          if (!carousel) return;
+          
+          const slides = carousel.querySelectorAll("[data-carousel-item]");
+          const indicators = carousel.querySelectorAll("[data-carousel-slide-to]");
+          const prevBtn = carousel.querySelector("[data-carousel-prev]");
+          const nextBtn = carousel.querySelector("[data-carousel-next]");
+          
+          if (slides.length === 0) return;
+          
+          let currentSlide = 0;
+          
+          // Clear existing intervals
+          if (window.galleryInterval) {
+            clearInterval(window.galleryInterval);
+          }
+          
+          function showSlide(index) {
+            slides.forEach((slide, i) => {
+              if (i === index) {
+                slide.classList.remove("hidden");
+              } else {
+                slide.classList.add("hidden");
+              }
+            });
+            
+            indicators.forEach((indicator, i) => {
+              if (i === index) {
+                indicator.classList.add("bg-white");
+                indicator.classList.remove("bg-white/50");
+                indicator.setAttribute("aria-current", "true");
+              } else {
+                indicator.classList.remove("bg-white");
+                indicator.classList.add("bg-white/50");
+                indicator.setAttribute("aria-current", "false");
+              }
+            });
+          }
+          
+          function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+          }
+          
+          function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+          }
+          
+          // Remove existing event listeners
+          const newNextBtn = nextBtn?.cloneNode(true);
+          const newPrevBtn = prevBtn?.cloneNode(true);
+          if (nextBtn && newNextBtn) {
+            nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
+            newNextBtn.addEventListener("click", nextSlide);
+          }
+          if (prevBtn && newPrevBtn) {
+            prevBtn.parentNode.replaceChild(newPrevBtn, prevBtn);
+            newPrevBtn.addEventListener("click", prevSlide);
+          }
+          
+          // Re-add indicator listeners
+          indicators.forEach((indicator, index) => {
+            const newIndicator = indicator.cloneNode(true);
+            indicator.parentNode.replaceChild(newIndicator, indicator);
+            newIndicator.addEventListener("click", () => {
+              currentSlide = index;
+              showSlide(currentSlide);
+            });
+          });
+          
+          // Auto-play
+          window.galleryInterval = setInterval(nextSlide, 5000);
+          
+          // Initial setup
+          showSlide(0);
+          console.log('🖼️ Gallery Carousel reinitialisiert');
+        }, 100);
+      }
+      
+      // Sirvoy Widget Reinitialisierung
+      function reinitializeSirvoyWidget() {
+        const existingScript = document.querySelector('script[src*="sirvoy.js"]');
+        if (existingScript) {
+          // Entferne existierendes Script
+          existingScript.remove();
+          
+          // Erstelle neues Script
+          const newScript = document.createElement('script');
+          newScript.async = true;
+          newScript.src = 'https://secured.sirvoy.com/widget/sirvoy.js';
+          newScript.setAttribute('data-form-id', '861d191a297124eb');
+          
+          // Füge Script zum Dokument hinzu
+          document.head.appendChild(newScript);
+          console.log('📅 Sirvoy Widget reinitialisiert');
+        }
+      }
+      
+      // CSS-Animationen neu starten
+      function restartCSSAnimations() {
+        // Hero Animationen
+        const heroElements = [
+          '.hero-title',
+          '.hero-text', 
+          '.hero-buttons',
+          '.hero-usps',
+          '.hero-scroll'
+        ];
+        
+        heroElements.forEach(selector => {
+          const elements = document.querySelectorAll(selector);
+          elements.forEach(el => {
+            // Animation zurücksetzen
+            el.style.animation = 'none';
+            el.offsetHeight; // Trigger reflow
+            el.style.animation = null;
+          });
+        });
+        
+        // Andere Animationen
+        const animatedElements = document.querySelectorAll('.slide-in-up, .slide-in-left, .slide-in-right');
+        animatedElements.forEach(el => {
+          el.classList.remove('visible');
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, 100);
+        });
+        
+        console.log('🎨 CSS-Animationen neu gestartet');
+      }
+      
+      // Event-Listener für verschiedene Navigation-Events
+      document.addEventListener('DOMContentLoaded', reinitializeAllScripts);
+      window.addEventListener('load', reinitializeAllScripts);
+      
+      // Astro View Transitions Events
+      document.addEventListener('astro:page-load', reinitializeAllScripts);
+      document.addEventListener('astro:after-swap', reinitializeAllScripts);
+      
+      // Additional safety net
+      document.addEventListener('astro:before-preparation', () => {
+        console.log('🚀 Astro bereitet Navigation vor...');
+      });
+      
+      document.addEventListener('astro:after-preparation', () => {
+        console.log('🔄 Astro Navigation vorbereitet - Scripts werden reinitialisiert...');
+        setTimeout(reinitializeAllScripts, 50);
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Füge Scroll-Margin für Ankerpunkte hinzu */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Speziell für die About-Sektion */
+  #about {
+    scroll-margin-top: 6rem;
+  }
+</style>

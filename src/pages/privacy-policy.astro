@@ -1,0 +1,322 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SEO } from "astro-seo";
+import { Head } from "astro-capo";
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="Privacy Policy | Karuna Villas"
+      description="Privacy policy and data protection information for Karuna Villas"
+      openGraph={{
+        basic: {
+          title: "Privacy Policy | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description:
+            "Privacy policy and data protection information for Karuna Villas",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          {
+            rel: "canonical",
+            href: "https://www.karunavillas.com/privacy-policy",
+          },
+        ],
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            property: "og:url",
+            content: "https://www.karunavillas.com/privacy-policy",
+          },
+        ],
+      }}
+    />
+  </Head>
+
+  <main class="min-h-screen bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 pb-12 pt-36">
+      <div class="bg-white rounded-lg shadow-sm p-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Privacy Policy</h1>
+
+        <!-- General Information -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            General Information and Mandatory Information
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Data Protection
+            </h3>
+            <p class="text-gray-700 mb-4">
+              The operators of this website take the protection of your personal
+              data very seriously. We treat your personal data confidentially
+              and in accordance with statutory data protection regulations and
+              this privacy policy.
+            </p>
+            <p class="text-gray-700 mb-4">
+              When you use this website, various personal data are collected.
+              Personal data are data that can be used to personally identify
+              you. This privacy policy explains what data we collect and what we
+              use it for. It also explains how and for what purpose this is
+              done.
+            </p>
+            <p class="text-gray-700">
+              We would like to point out that data transmission over the
+              Internet (e.g. when communicating by email) may have security
+              gaps. Complete protection of data against access by third parties
+              is not possible.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data Controller -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Information about the Data Controller
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              The data controller for data processing on this website is:
+            </p>
+            <div class="border-l-4 border-blue-500 pl-4">
+              <p class="text-gray-700 mb-2"><strong>Karuna Villas</strong></p>
+              <p class="text-gray-700 mb-2">Owner: Ketut Titin Septiantari</p>
+              <p class="text-gray-700 mb-2">BR Dinas Kalibukbuk GG Seruni</p>
+              <p class="text-gray-700 mb-2">Kalibukbuk, Buleleng, Indonesia</p>
+              <p class="text-gray-700 mb-2">Phone: +62 878-5776-2777</p>
+              <p class="text-gray-700">Email: karunavillas@gmail.com</p>
+            </div>
+            <p class="text-gray-700 mt-4">
+              The data controller is the natural or legal person who alone or
+              jointly with others determines the purposes and means of
+              processing personal data (e.g. names, email addresses, etc.).
+            </p>
+          </div>
+        </section>
+
+        <!-- Revocation of Consent -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Revocation of Your Consent to Data Processing
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700">
+              Many data processing operations are only possible with your
+              explicit consent. You can revoke consent you have already given at
+              any time. An informal notification by email is sufficient for this
+              purpose. The lawfulness of data processing carried out until the
+              revocation remains unaffected by the revocation.
+            </p>
+          </div>
+        </section>
+
+        <!-- Right to Complain -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Right to Lodge a Complaint with the Competent Supervisory Authority
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700">
+              In the event of data protection violations, the affected person
+              has the right to lodge a complaint with the competent supervisory
+              authority. The competent supervisory authority for data protection
+              matters is the state data protection officer of the state in which
+              our company is based.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data Collection on this Website -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Data Collection on this Website
+          </h2>
+
+          <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Server Log Files
+            </h3>
+            <p class="text-gray-700 mb-4">
+              The website provider automatically collects and stores information
+              in server log files that your browser automatically transmits to
+              us. These are:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Browser type and browser version</li>
+              <li>Operating system used</li>
+              <li>Referrer URL</li>
+              <li>Hostname of the accessing computer</li>
+              <li>Time of server request</li>
+              <li>IP address (anonymized/encrypted)</li>
+            </ul>
+            <p class="text-gray-700 mb-4">
+              <strong>Important Note:</strong> We encrypt all IP addresses so that
+              no personal identification is possible. The data is only used for statistical
+              analysis and is not combined with other data sources.
+            </p>
+            <p class="text-gray-700">
+              This data is not combined with other data sources. The collection
+              of this data is based on Art. 6(1)(f) GDPR. The website operator
+              has a legitimate interest in the technically error-free display
+              and optimization of their website.
+            </p>
+          </div>
+
+          <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Contact Form and Email Contact
+            </h3>
+            <p class="text-gray-700 mb-4">
+              If you send us inquiries via contact form or email, your details
+              from the inquiry form, including the contact data you provide
+              there, are stored by us for the purpose of processing the inquiry
+              and in case of follow-up questions.
+            </p>
+            <p class="text-gray-700">
+              We do not pass on this data without your consent. The processing
+              of data entered into the contact form is therefore based
+              exclusively on your consent (Art. 6(1)(a) GDPR). You can revoke
+              this consent at any time.
+            </p>
+          </div>
+
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Booking Inquiries and Reservations
+            </h3>
+            <p class="text-gray-700 mb-4">
+              For booking inquiries for our villas, we collect the following
+              data:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Name and contact details</li>
+              <li>Desired stay dates</li>
+              <li>Number of guests</li>
+              <li>Special requests or requirements</li>
+            </ul>
+            <p class="text-gray-700">
+              This data is used exclusively to process your booking inquiry and
+              to execute the rental agreement. The legal basis is Art. 6(1)(b)
+              GDPR (contract performance).
+            </p>
+          </div>
+        </section>
+
+        <!-- Analytics Tools -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Analytics Tools
+          </h2>
+
+          <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Google Analytics
+            </h3>
+            <p class="text-gray-700 mb-4">
+              This website uses functions of the web analytics service Google
+              Analytics. The provider is Google Ireland Limited ("Google"),
+              Gordon House, Barrow Street, Dublin 4, Ireland.
+            </p>
+            <p class="text-gray-700 mb-4">
+              <strong>Anonymous IP Address:</strong> We have activated IP anonymization.
+              As a result, your IP address is shortened by Google within member states
+              of the European Union or in other contracting states of the Agreement
+              on the European Economic Area before transmission to the USA. Only
+              in exceptional cases will the full IP address be transmitted to a Google
+              server in the USA and shortened there.
+            </p>
+            <p class="text-gray-700">
+              The use of Google Analytics is based on Art. 6(1)(f) GDPR. The
+              website operator has a legitimate interest in analyzing user
+              behavior to optimize both their web offering and advertising.
+            </p>
+          </div>
+
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Google Search Console
+            </h3>
+            <p class="text-gray-700">
+              We use Google Search Console to optimize our website. Here too,
+              all data is processed anonymously and no personal evaluation takes
+              place.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data Retention -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Data Retention
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              We only store personal data for as long as is necessary for the
+              fulfillment of the respective purposes or as required by legal
+              retention periods.
+            </p>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+              <li>
+                <strong>Contact inquiries:</strong> 2 years after last contact
+              </li>
+              <li>
+                <strong>Booking data:</strong> 10 years (tax law retention obligation)
+              </li>
+              <li><strong>Server log files:</strong> 7 days</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Your Rights -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Your Rights</h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              You have the following rights regarding your personal data:
+            </p>
+            <ul class="list-disc list-inside text-gray-700 mb-4 ml-4">
+              <li>Right to information about your stored data</li>
+              <li>Right to correction of incorrect data</li>
+              <li>Right to deletion of your data</li>
+              <li>Right to restriction of data processing</li>
+              <li>Right to data portability</li>
+              <li>Right to object to data processing</li>
+            </ul>
+            <p class="text-gray-700">
+              To exercise your rights, please contact:
+              <a
+                href="mailto:karunavillas@gmail.com"
+                class="text-blue-600 hover:text-blue-800 underline"
+              >
+                karunavillas@gmail.com
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <!-- Footer Notice -->
+        <div class="border-t pt-6 mt-8">
+          <p class="text-sm text-gray-600 text-center">
+            This privacy policy was created on {
+              new Date().toLocaleDateString("en-US")
+            }
+            and complies with current data protection requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

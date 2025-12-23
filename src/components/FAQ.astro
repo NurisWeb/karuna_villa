@@ -1,0 +1,440 @@
+---
+// FAQ Component für Karuna Villas
+---
+
+<section class="bg-white dark:bg-gray-900">
+  <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+    <h2
+      class="mb-6 lg:mb-8 text-3xl lg:text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white"
+    >
+      Frequently Asked Questions
+    </h2>
+    <div class="mx-auto max-w-screen-md">
+      <div
+        id="accordion-flush"
+        data-accordion="collapse"
+        data-active-classes="bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+        data-inactive-classes="text-gray-500 dark:text-gray-400"
+      >
+        <!-- Question 1: How to book -->
+        <h2 id="accordion-flush-heading-1">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-900 bg-white border-b border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-1"
+            aria-expanded="true"
+            aria-controls="accordion-flush-body-1"
+          >
+            <span>How can I book the villa?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 rotate-180 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-1"
+          class=""
+          aria-labelledby="accordion-flush-heading-1"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              You can book your stay at Karuna Villas through multiple
+              convenient ways:
+            </p>
+            <ul
+              class="pl-5 list-disc text-gray-500 dark:text-gray-400 space-y-1"
+            >
+              <li>
+                Use the <span
+                  class="text-orange-400 font-medium cursor-pointer hover:text-orange-800"
+                  onclick="window.open('#booking', '_self')"
+                  >booking buttons</span
+                > in our hero section
+              </li>
+              <li>
+                Visit our dedicated <span
+                  class="text-orange-400 font-medium cursor-pointer hover:text-orange-800 underline"
+                  onclick="window.open('#booking', '_self')"
+                  >booking section</span
+                > on this page
+              </li>
+              <li>
+                Send us an <span
+                  class="text-orange-400 font-medium cursor-pointer hover:text-orange-800 underline"
+                  onclick="window.open('#contact', '_self')">email</span
+                > directly
+              </li>
+              <li>
+                Contact us through the <span
+                  class="text-orange-400 font-medium cursor-pointer hover:text-orange-800 underline"
+                  onclick="window.open('#contact', '_self')"
+                  >contact section</span
+                > below
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Question 2: After booking -->
+        <h2 id="accordion-flush-heading-2">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-2"
+            aria-expanded="false"
+            aria-controls="accordion-flush-body-2"
+          >
+            <span>What happens after I book?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-2"
+          class="hidden"
+          aria-labelledby="accordion-flush-heading-2"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              After your booking confirmation, you will receive a comprehensive
+              email containing:
+            </p>
+            <ul
+              class="pl-5 list-disc text-gray-500 dark:text-gray-400 space-y-1"
+            >
+              <li>
+                <span class="text-orange-400 font-medium">Key handover</span> information
+                and procedures
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium">Check-in details</span
+                > and arrival instructions
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Important legal information</span
+                > and terms
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Local recommendations</span
+                > and villa guidelines
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Question 3: Airport pickup -->
+        <h2 id="accordion-flush-heading-3">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-3"
+            aria-expanded="false"
+            aria-controls="accordion-flush-body-3"
+          >
+            <span>Can you pick me up from the airport?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-3"
+          class="hidden"
+          aria-labelledby="accordion-flush-heading-3"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              <span class="text-orange-400 font-medium">Yes, absolutely!</span> We
+              offer a comfortable pickup and drop-off service that ensures your vacation
+              starts the moment you land.
+            </p>
+            <p class="text-gray-500 dark:text-gray-400">
+              Our reliable transport service provides a smooth and pleasant
+              journey, allowing you to relax and enjoy the beautiful Balinese
+              scenery on your way to the villa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 4: Additional services -->
+        <h2 id="accordion-flush-heading-4">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-4"
+            aria-expanded="false"
+            aria-controls="accordion-flush-body-4"
+          >
+            <span>Are there additional services available?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-4"
+          class="hidden"
+          aria-labelledby="accordion-flush-heading-4"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              Yes! We offer several additional services to enhance your stay:
+            </p>
+            <ul
+              class="pl-5 list-disc text-gray-500 dark:text-gray-400 space-y-1"
+            >
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Lunch package preparation</span
+                > for your day trips
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Final cleaning service</span
+                > (included in your stay)
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Concierge services</span
+                > for local recommendations
+              </li>
+              <li>
+                <span class="text-orange-400 font-medium"
+                  >Custom arrangements</span
+                > upon request
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Question 5: Distance to beach -->
+        <h2 id="accordion-flush-heading-5">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-5"
+            aria-expanded="false"
+            aria-controls="accordion-flush-body-5"
+          >
+            <span>How far is it to the beach?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-5"
+          class="hidden"
+          aria-labelledby="accordion-flush-heading-5"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              The beautiful <span class="text-orange-400 font-medium"
+                >Lovina Beach</span
+              > is approximately <span class="text-orange-400 font-medium"
+                >1km as the crow flies</span
+              > from Karuna Villas.
+            </p>
+            <p class="text-gray-500 dark:text-gray-400">
+              You can reach the stunning Lovina Beach within just <span
+                class="text-orange-400 font-medium">5 minutes by car</span
+              >, making it incredibly convenient to enjoy the pristine waters
+              and famous dolphin watching opportunities that Lovina is known
+              for.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 6: Additional guests -->
+        <h2 id="accordion-flush-heading-6">
+          <button
+            type="button"
+            class="px-4 flex justify-between items-center py-5 w-full font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-700 dark:hover:text-gray-100 transition-colors"
+            data-accordion-target="#accordion-flush-body-6"
+            aria-expanded="false"
+            aria-controls="accordion-flush-body-6"
+          >
+            <span>Can I bring additional guests?</span>
+            <svg
+              data-accordion-icon=""
+              class="w-6 h-6 shrink-0 text-orange-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </h2>
+        <div
+          id="accordion-flush-body-6"
+          class="hidden"
+          aria-labelledby="accordion-flush-heading-6"
+        >
+          <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              We have <span class="text-orange-400 font-medium"
+                >two identical villas</span
+              > available:
+            </p>
+            <ul
+              class="pl-5 list-disc text-gray-500 dark:text-gray-400 space-y-1 mb-3"
+            >
+              <li>
+                The <span class="text-orange-400 font-medium">left villa</span> with
+                a beautiful garden
+              </li>
+              <li>
+                The <span class="text-orange-400 font-medium">right villa</span>
+                without garden
+              </li>
+            </ul>
+            <p class="mb-2 text-gray-500 dark:text-gray-400">
+              Each villa is designed for <span
+                class="text-orange-400 font-medium">2 guests</span
+              > as standard. However, you can accommodate up to <span
+                class="text-orange-400 font-medium">4 guests total</span
+              > with an additional charge of <span
+                class="text-orange-400 font-medium">€10 per extra person</span
+              > (mattress provided) from the 3rd guest onwards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple accordion functionality
+  document.addEventListener("DOMContentLoaded", function () {
+    const accordionButtons = document.querySelectorAll(
+      "[data-accordion-target]"
+    );
+
+    accordionButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const targetId = this.getAttribute("data-accordion-target");
+        const targetElement = document.querySelector(targetId);
+        const icon = this.querySelector("[data-accordion-icon]");
+
+        // Toggle the target element
+        if (targetElement.classList.contains("hidden")) {
+          // Close all other accordion items
+          accordionButtons.forEach((otherButton) => {
+            if (otherButton !== this) {
+              const otherTargetId = otherButton.getAttribute(
+                "data-accordion-target"
+              );
+              const otherTargetElement = document.querySelector(otherTargetId);
+              const otherIcon = otherButton.querySelector(
+                "[data-accordion-icon]"
+              );
+
+              otherTargetElement.classList.add("hidden");
+              otherIcon.classList.remove("rotate-180");
+              otherButton.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          // Open this accordion item
+          targetElement.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+          this.setAttribute("aria-expanded", "true");
+        } else {
+          // Close this accordion item
+          targetElement.classList.add("hidden");
+          icon.classList.remove("rotate-180");
+          this.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Smooth transitions for accordion */
+  [data-accordion-target] {
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  [data-accordion-icon] {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  /* Hover effects */
+  [data-accordion-target]:hover {
+    background-color: rgb(234 88 12) !important; /* orange-600 */
+    color: rgb(255 255 255) !important; /* white */
+  }
+
+  .dark [data-accordion-target]:hover {
+    background-color: rgb(194 65 12) !important; /* orange-700 */
+    color: rgb(243 244 246) !important; /* gray-100 */
+  }
+
+  /* Focus states for accessibility */
+  [data-accordion-target]:focus {
+    outline: 2px solid rgb(251 146 60); /* orange-400 */
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    [data-accordion-target],
+    [data-accordion-icon] {
+      transition: none;
+    }
+  }
+</style>

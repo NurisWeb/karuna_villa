@@ -1,0 +1,279 @@
+---
+// Guest Testimonials for Karuna Villas
+const testimonials = [
+  {
+    name: "Emily & David",
+    location: "Australia",
+    rating: 5,
+    review: "Absolutely magical stay at Karuna Villas! The private pool, traditional Balinese design, and peaceful surroundings made our honeymoon unforgettable.",
+    date: "March 2024",
+    avatar: "👩‍❤️‍👨"
+  },
+  {
+    name: "Michael Schmidt",
+    location: "Germany", 
+    rating: 5,
+    review: "Perfect location in Lovina! The villa exceeded all expectations. Great for families with easy beach access and authentic local experiences.",
+    date: "February 2024",
+    avatar: "👨‍👩‍👧‍👦"
+  },
+  {
+    name: "Sarah Johnson",
+    location: "Canada",
+    rating: 5,
+    review: "The blend of modern amenities with traditional Balinese charm is incredible. Dolphin watching from Lovina Beach was a highlight!",
+    date: "January 2024",
+    avatar: "👩"
+  },
+  {
+    name: "Marco & Isabella",
+    location: "Italy",
+    rating: 5,
+    review: "Luxury and tranquility at its finest. The concierge service and local recommendations made our Bali experience truly special.",
+    date: "December 2023",
+    avatar: "💑"
+  },
+  {
+    name: "The Williams Family",
+    location: "USA",
+    rating: 5,
+    review: "Amazing villa for our family vacation! Kids loved the pool, we loved the peaceful atmosphere. Will definitely return to Karuna Villas.",
+    date: "November 2023",
+    avatar: "👨‍👩‍👧‍👦"
+  },
+  {
+    name: "Lisa & Tom",
+    location: "Netherlands",
+    rating: 5,
+    review: "Outstanding hospitality and beautiful villa! The airport transfer and German-speaking contact made everything so easy and comfortable.",
+    date: "October 2023",
+    avatar: "💏"
+  }
+];
+---
+
+<section id="guest-testimonials" class="py-16 bg-gradient-to-br from-emerald-50 to-teal-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Guest Testimonials
+      </h2>
+      <div class="w-16 h-1 bg-emerald-600 mx-auto mb-6"></div>
+      <p class="max-w-2xl mx-auto text-gray-700 text-lg">
+        Discover what makes Karuna Villas special through the words of our cherished guests
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial) => (
+        <div class="testimonial-card">
+          <!-- Avatar and Info -->
+          <div class="testimonial-header">
+            <div class="avatar">{testimonial.avatar}</div>
+            <div class="guest-info">
+              <h3 class="guest-name">{testimonial.name}</h3>
+              <p class="guest-location">{testimonial.location}</p>
+              <div class="rating">
+                {Array.from({ length: testimonial.rating }, () => (
+                  <span class="star">★</span>
+                ))}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Review Content -->
+          <div class="review-content">
+            <p class="review-text">"{testimonial.review}"</p>
+            <div class="review-date">{testimonial.date}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-12">
+      <p class="max-w-2xl mx-auto text-gray-700 mb-6">
+        Join our growing family of satisfied guests and create your own unforgettable memories in Bali.
+      </p>
+      <a 
+        href="#contact" 
+        class="inline-flex items-center px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+      >
+        Book Your Villa Experience
+        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #059669);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .testimonial-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    font-size: 3rem;
+    margin-right: 16px;
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.1));
+  }
+
+  .guest-info {
+    flex: 1;
+  }
+
+  .guest-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 2px;
+  }
+
+  .guest-location {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+  }
+
+  .rating {
+    display: flex;
+    gap: 2px;
+  }
+
+  .star {
+    color: #fbbf24;
+    font-size: 1rem;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+  }
+
+  .review-content {
+    border-top: 1px solid #f3f4f6;
+    padding-top: 16px;
+  }
+
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #374151;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .review-date {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      padding: 20px;
+    }
+
+    .avatar {
+      font-size: 2.5rem;
+      margin-right: 12px;
+    }
+
+    .guest-name {
+      font-size: 1rem;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .testimonials-grid {
+      margin: 0 -8px;
+    }
+
+    .testimonial-card {
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .testimonial-header {
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      font-size: 2rem;
+      margin-right: 10px;
+    }
+
+    .review-content {
+      padding-top: 12px;
+    }
+  }
+
+  /* Subtle animations */
+  .testimonial-card {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger animation for cards */
+  .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+  .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+  .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+  .testimonial-card:nth-child(4) { animation-delay: 0.4s; }
+  .testimonial-card:nth-child(5) { animation-delay: 0.5s; }
+  .testimonial-card:nth-child(6) { animation-delay: 0.6s; }
+</style>

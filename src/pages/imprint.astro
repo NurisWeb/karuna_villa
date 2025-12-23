@@ -1,0 +1,239 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SEO } from "astro-seo";
+import { Head } from "astro-capo";
+---
+
+<Layout>
+  <Head>
+    <Header />
+    <SEO
+      title="Legal Notice | Karuna Villas"
+      description="Legal notice and legal information from Karuna Villas"
+      openGraph={{
+        basic: {
+          title: "Legal Notice | Karuna Villas",
+          type: "website",
+          image: "/og-image.jpg",
+        },
+        optional: {
+          description: "Legal notice and legal information from Karuna Villas",
+          locale: "en_US",
+          siteName: "Karuna Villas",
+        },
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.ico" },
+          { rel: "canonical", href: "https://www.karunavillas.com/impresum" },
+        ],
+        meta: [
+          { name: "robots", content: "index, follow" },
+          {
+            property: "og:url",
+            content: "https://www.karunavillas.com/impresum",
+          },
+        ],
+      }}
+    />
+  </Head>
+
+  <main class="min-h-screen bg-gray-50">
+    <!-- Header Spacer -->
+
+    <div class="max-w-4xl mx-auto px-4 pb-12 pt-36">
+      <div class="bg-white rounded-lg shadow-sm p-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Legal Notice</h1>
+
+        <!-- Provider Information -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Service Provider Information
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+              Karuna Villas
+            </h3>
+            <p class="text-gray-700 mb-2">
+              <strong>Owner:</strong> Ketut Titin Septiantari
+            </p>
+            <p class="text-gray-700 mb-2">
+              <strong>Address:</strong> BR Dinas Kalibukbuk GG Seruni
+            </p>
+            <p class="text-gray-700 mb-2">
+              <strong>Location:</strong> Kalibukbuk, Buleleng
+            </p>
+            <p class="text-gray-700 mb-2">
+              <strong>Country:</strong> Indonesia
+            </p>
+            <p class="text-gray-700 mb-2">
+              <strong>Phone:</strong> +62 878-5776-2777
+            </p>
+            <p class="text-gray-700">
+              <strong>Email:</strong> karunavillas@gmail.com
+            </p>
+          </div>
+        </section>
+
+        <!-- Responsible for Content -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Responsible for Content
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-2">Ketut Titin Septiantari</p>
+            <p class="text-gray-700 mb-2">BR Dinas Kalibukbuk GG Seruni</p>
+            <p class="text-gray-700">Kalibukbuk, Buleleng, Indonesia</p>
+          </div>
+        </section>
+
+        <!-- EU Dispute Resolution -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            EU Dispute Resolution
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              The European Commission provides a platform for online dispute
+              resolution (ODR):
+              <a
+                href="https://ec.europa.eu/consumers/odr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-600 hover:text-blue-800 underline"
+              >
+                https://ec.europa.eu/consumers/odr/
+              </a>
+            </p>
+            <p class="text-gray-700">
+              You can find our email address above in the legal notice.
+            </p>
+          </div>
+        </section>
+
+        <!-- Consumer Dispute Resolution -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Consumer Dispute Resolution/Universal Arbitration Board
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700">
+              We are not willing or obligated to participate in dispute
+              resolution proceedings before a consumer arbitration board.
+            </p>
+          </div>
+        </section>
+
+        <!-- Liability for Content -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Liability for Content
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              As a service provider, we are responsible for our own content on
+              these pages under general laws. However, as a service provider, we
+              are not obligated to monitor transmitted or stored third-party
+              information or to investigate circumstances that indicate illegal
+              activity.
+            </p>
+            <p class="text-gray-700">
+              Obligations to remove or block the use of information under
+              general laws remain unaffected. However, liability in this regard
+              is only possible from the time of knowledge of a specific legal
+              violation. Upon becoming aware of corresponding legal violations,
+              we will remove this content immediately.
+            </p>
+          </div>
+        </section>
+
+        <!-- Liability for Links -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Liability for Links
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              Our offer contains links to external websites of third parties
+              over whose content we have no influence. Therefore, we cannot
+              assume any warranty for these external contents. The respective
+              provider or operator of the pages is always responsible for the
+              content of the linked pages.
+            </p>
+            <p class="text-gray-700">
+              The linked pages were checked for possible legal violations at the
+              time of linking. Illegal content was not recognizable at the time
+              of linking. However, permanent control of the content of the
+              linked pages is not reasonable without concrete evidence of a
+              legal violation. Upon becoming aware of legal violations, we will
+              remove such links immediately.
+            </p>
+          </div>
+        </section>
+
+        <!-- Urheberrecht -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Urheberrecht
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
+              diesen Seiten unterliegen dem deutschen Urheberrecht. Die
+              Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
+              Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der
+              schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+            </p>
+            <p class="text-gray-700">
+              Downloads und Kopien dieser Seite sind nur für den privaten, nicht
+              kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser
+              Seite nicht vom Betreiber erstellt wurden, werden die
+              Urheberrechte Dritter beachtet. Insbesondere werden Inhalte
+              Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
+              Urheberrechtsverletzung aufmerksam werden, bitten wir um einen
+              entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen
+              werden wir derartige Inhalte umgehend entfernen.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data Protection -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            Data Protection
+          </h2>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-700 mb-4">
+              We take the protection of your personal data very seriously and
+              treat your personal data confidentially and in accordance with
+              statutory data protection regulations.
+            </p>
+            <p class="text-gray-700">
+              Detailed information on how we handle your data can be found in
+              our
+              <a
+                href="/privacy-policy"
+                class="text-blue-600 hover:text-blue-800 underline font-medium"
+              >
+                Privacy Policy
+              </a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- Footer Notice -->
+        <div class="border-t pt-6 mt-8">
+          <p class="text-sm text-gray-600 text-center">
+            This legal notice was created on {
+              new Date().toLocaleDateString("en-US")
+            } and complies with current legal requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

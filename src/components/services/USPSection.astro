@@ -1,0 +1,105 @@
+---
+interface USP {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  usps?: USP[];
+}
+
+const {
+  title = "Warum uns Kunden vertrauen",
+  subtitle = "Wir bieten erstklassige Dienstleistungen mit Fokus auf Qualität, Zuverlässigkeit und Kundenzufriedenheit.",
+  usps = [
+    {
+      title: "Höchste Qualitätsstandards",
+      description:
+        "Wir arbeiten nach den höchsten Qualitätsstandards und verwenden nur hochwertige, umweltfreundliche Produkte für optimale Ergebnisse.",
+      icon: "shield-check",
+    },
+    {
+      title: "Erfahrenes Fachpersonal",
+      description:
+        "Unser geschultes und erfahrenes Team garantiert professionelle Durchführung aller Aufträge mit höchster Sorgfalt und Effizienz.",
+      icon: "users",
+    },
+    {
+      title: "Flexible Terminplanung",
+      description:
+        "Wir bieten flexible Terminvereinbarungen, die sich an Ihren Zeitplan anpassen - auch außerhalb der regulären Geschäftszeiten.",
+      icon: "calendar",
+    },
+    {
+      title: "Transparente Preise",
+      description:
+        "Unsere Preisgestaltung ist transparent und fair. Sie erhalten ein detailliertes Angebot ohne versteckte Kosten oder Überraschungen.",
+      icon: "cash",
+    },
+    {
+      title: "Schnelle Reaktionszeit",
+      description:
+        "Wir reagieren schnell auf Ihre Anfragen und führen Aufträge zeitnah und zuverlässig durch, damit Sie sich um nichts kümmern müssen.",
+      icon: "clock",
+    },
+    {
+      title: "Zufriedenheitsgarantie",
+      description:
+        "Ihre Zufriedenheit steht für uns an erster Stelle. Wir arbeiten so lange, bis Sie mit dem Ergebnis vollständig zufrieden sind.",
+      icon: "star",
+    },
+  ],
+} = Astro.props;
+
+// Icons-Map für SVG-Icons
+const icons: Record<string, string> = {
+  "shield-check":
+    '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>',
+  users:
+    '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>',
+  calendar:
+    '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+  cash: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>',
+  clock:
+    '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>',
+  star: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>',
+};
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+  <div class="max-w-7xl mx-auto">
+    <!-- Überschrift -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+        {title}
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 leading-relaxed tracking-wide">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- USP-Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+      {
+        usps.map((usp) => (
+          <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-lg transition-shadow duration-300 border border-gray-100 relative">
+            <div class="absolute -top-4 -left-4 w-16 h-16 bg-blue-600 rounded-xl shadow-md flex items-center justify-center">
+              <div class="text-white" set:html={icons[usp.icon]} />
+            </div>
+            <div class="pl-8 pt-4">
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">
+                {usp.title}
+              </h3>
+              <p class="text-gray-600 leading-relaxed tracking-wide">
+                {usp.description}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
